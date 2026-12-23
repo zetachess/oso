@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0F0A0B">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Banco del Madroño · juego de ciberseguridad de SECURØ Madrid">
+<meta property="og:title" content="Banco del Madroño">
+<meta property="og:description" content="Banca online madrileña. Seguridad 100%: tu dinero secur0.">
+<meta property="og:image" content="/logo.webp">
+<title>Banco del Madroño</title>
+<link rel="icon" href="/logo.webp">
+<style>
+:root{
+  --bg:#0F0A0B; --panel:#1A1214; --line:#2E2023; --txt:#F6EEEF; --mut:#A99599;
+  --rojo:#D10E26; --rojo2:#E31331; --oscuro:#991B1C; --rosa:#E89199; --ok:#62D394;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{height:100%}
+body{min-height:100%}
+body{background:var(--bg);color:var(--txt);font-family:"Inter","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  display:flex;justify-content:center}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;
+  background:radial-gradient(120% 55% at 80% -10%,rgba(209,14,38,.38),transparent 60%),
+             radial-gradient(90% 45% at 0% 100%,rgba(153,27,28,.28),transparent 60%)}
+.app{position:relative;width:100%;max-width:430px;min-height:100%;padding:18px 18px 96px}
+.hide{display:none!important}
+svg{display:block}
+button,input{font-family:inherit}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---- LOGIN ---- */
+.login{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;padding-bottom:22px}
+.login .brand{margin-top:9vh;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.login .brand img{width:76px;height:76px;border-radius:20px;box-shadow:0 10px 34px rgba(209,14,38,.45)}
+.login h1{font-size:30px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.login h1 small{display:block;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--rosa);margin-bottom:8px}
+.login p.sub{color:var(--mut);font-size:15px;margin-top:6px}
+form{margin-top:30px;display:flex;flex-direction:column;gap:14px}
+label{font-size:13px;font-weight:600;color:var(--mut);display:block;margin-bottom:6px}
+input{width:100%;height:52px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--txt);
+  font-size:16px;padding:0 16px;outline:none;transition:border-color .15s}
+input:focus{border-color:var(--rojo2)}
+button.btn{height:54px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--rojo2),var(--oscuro));
+  color:#fff;font-size:16px;font-weight:700;margin-top:6px;cursor:pointer}
+button.btn:active{transform:scale(.985)}
+.err{display:none;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:rgba(227,19,49,.12);
+  border:1px solid rgba(227,19,49,.45);color:#FFB3BB;font-size:14.5px;font-weight:600;line-height:1.3}
+.err.on{display:flex;animation:sacude .4s}
+.err svg{width:20px;height:20px;flex:none;stroke:#FF6B7A}
+input.bad{border-color:var(--rojo2);box-shadow:0 0 0 3px rgba(227,19,49,.18)}
+@keyframes sacude{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.spacer{flex:1}
+.demo{margin-top:34px;border:1px dashed #4a2a2f;border-radius:14px;padding:12px 14px;font-size:13px;color:var(--mut);line-height:1.6;text-align:center}
+.demo b{color:var(--txt);font-family:ui-monospace,"IBM Plex Mono",Menlo,Consolas,monospace;font-weight:600}
+.foot{margin-top:14px;text-align:center;font-size:11.5px;color:#6f5c60;letter-spacing:.04em}
+
+/* ---- CABECERA ---- */
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.top .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.01em}
+.top .logo img{width:36px;height:36px;border-radius:10px}
+.who{display:flex;align-items:center;gap:10px}
+.salir{display:flex;align-items:center;gap:6px;height:38px;padding:0 13px 0 11px;border-radius:19px;border:1px solid var(--line);
+  background:var(--panel);color:var(--txt);font-size:13.5px;font-weight:600;cursor:pointer}
+.salir .ico{width:17px;height:17px}
+.salir:active{transform:scale(.97)}
+.avatar{width:40px;height:40px;border-radius:50%;overflow:hidden;flex:none;box-shadow:0 0 0 2px rgba(232,145,153,.55)}
+.avatar svg{width:100%;height:100%}
+h2{font-size:26px;font-weight:800;letter-spacing:-.02em;margin-bottom:14px}
+
+/* ---- TARJETA ---- */
+.card{position:relative;overflow:hidden;border-radius:22px;padding:20px 22px;height:190px;color:#fff;
+  background:linear-gradient(135deg,#E31331 0%,#B3121F 55%,#6E1014 100%);box-shadow:0 14px 40px rgba(209,14,38,.28)}
+.card::after{content:"";position:absolute;right:-60px;top:-70px;width:230px;height:230px;border-radius:50%;background:rgba(255,255,255,.12)}
+.card .r1{display:flex;justify-content:space-between;font-weight:800;font-size:16px;position:relative;z-index:1}
+.card .r1 span:last-child{font-weight:600;letter-spacing:.08em}
+.sym{position:relative;z-index:1;display:block;width:38px;height:41px;margin-top:12px;opacity:.96}
+.card .num{position:relative;z-index:1;margin-top:16px;font-family:ui-monospace,"IBM Plex Mono",Menlo,Consolas,monospace;font-size:19px;letter-spacing:.1em}
+.card .r3{position:absolute;z-index:1;left:22px;right:22px;bottom:16px;display:flex;justify-content:space-between;font-size:12px;opacity:.9;letter-spacing:.05em}
+
+/* ---- SALDO ---- */
+.saldo{margin:6px 0 18px}
+.saldo small{color:var(--mut);font-size:13px;font-weight:600}
+.saldo .cant{font-size:40px;font-weight:800;letter-spacing:-.03em;margin-top:2px}
+.saldo .cant span{font-size:22px;color:var(--mut);margin-left:2px}
+
+/* ---- LISTA ---- */
+.box{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:6px 16px;margin-top:16px}
+.box h3{font-size:15px;font-weight:700;padding:12px 0 4px}
+.row{display:flex;align-items:center;gap:14px;padding:13px 0;border-top:1px solid var(--line)}
+.box h3+.row{border-top:0}
+.row .i{width:42px;height:42px;border-radius:13px;background:#27181B;color:var(--rosa);display:flex;align-items:center;justify-content:center;flex:none}
+.row .t{flex:1;min-width:0}
+.row .t b{display:block;font-size:15px;font-weight:600;line-height:1.25}
+.row .t small{color:var(--mut);font-size:13px}
+.row .m{font-weight:700;font-size:15px;white-space:nowrap}
+.pos{color:var(--ok)}
+
+/* ---- NAV ---- */
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:430px;display:flex;
+  background:rgba(15,10,11,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+.nav button{flex:1;background:none;border:0;color:#7d6a6e;display:flex;flex-direction:column;align-items:center;gap:4px;
+  font-size:11.5px;font-weight:600;padding:6px 0;cursor:pointer}
+.nav button.on{color:var(--rojo2)}
+.nav .em{font-size:23px;line-height:1;opacity:.72;filter:saturate(.85)}
+.nav button.on .em{opacity:1;filter:none}
+.mini{position:relative;overflow:hidden;flex:none;height:38px;padding:0 15px;border-radius:12px;border:1px solid rgba(255,160,170,.55);
+  background:linear-gradient(135deg,#FF2A4A,#C4101F);color:#fff;font-size:13px;font-weight:800;cursor:pointer;
+  box-shadow:0 0 14px rgba(227,19,49,.65),0 0 34px rgba(227,19,49,.35),inset 0 1px 0 rgba(255,255,255,.35);
+  animation:latido 2.4s ease-in-out infinite}
+.mini::after{content:"";position:absolute;top:0;bottom:0;width:38%;left:-60%;transform:skewX(-20deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:brillo 3.2s ease-in-out infinite}
+@keyframes latido{0%,100%{box-shadow:0 0 12px rgba(227,19,49,.55),0 0 26px rgba(227,19,49,.3),inset 0 1px 0 rgba(255,255,255,.35)}
+  50%{box-shadow:0 0 20px rgba(255,42,74,.95),0 0 44px rgba(227,19,49,.55),inset 0 1px 0 rgba(255,255,255,.4)}}
+@keyframes brillo{0%,55%{left:-60%}100%{left:130%}}
+.mini:active{transform:scale(.97)}
+.flip{perspective:1000px;height:190px;cursor:pointer;-webkit-user-select:none;user-select:none;outline:none}
+.flip:focus-visible{outline:2px solid var(--rosa);outline-offset:4px;border-radius:22px}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.flip.vuelta .flip-in{transform:rotateY(180deg)}
+.flip .card{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.flip .card{transition:visibility 0s linear .35s}
+.flip .card.back{visibility:hidden}
+.flip.vuelta .card{visibility:hidden}
+.flip.vuelta .card.back{visibility:visible}
+#iban-txt span{display:inline-block}
+.flip .card.back{transform:rotateY(180deg);padding:0;background:linear-gradient(135deg,#9E1420,#4a0b10)}
+.vercvv{position:absolute;z-index:2;right:22px;top:54px;display:flex;align-items:center;gap:6px;height:32px;padding:0 13px 0 11px;border-radius:16px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.9);background:linear-gradient(135deg,#FFFFFF,#FFD3D9);color:#A8101D;font-size:12.5px;font-weight:800;letter-spacing:.02em;
+  box-shadow:0 0 14px rgba(255,255,255,.65),0 0 30px rgba(255,150,165,.45),inset 0 1px 0 #fff;animation:latidoB 2.4s ease-in-out infinite}
+.vercvv::after{content:"";position:absolute;top:0;bottom:0;width:36%;left:-60%;transform:skewX(-20deg);
+  background:linear-gradient(90deg,transparent,rgba(227,19,49,.28),transparent);animation:brillo 3.2s ease-in-out infinite}
+@keyframes latidoB{0%,100%{box-shadow:0 0 10px rgba(255,255,255,.5),0 0 22px rgba(255,150,165,.3),inset 0 1px 0 #fff}
+  50%{box-shadow:0 0 20px rgba(255,255,255,.95),0 0 40px rgba(255,150,165,.65),inset 0 1px 0 #fff}}
+.vercvv .ico{width:15px;height:15px}
+.flip .num{display:flex;align-items:center;justify-content:space-between;font-size:18px;white-space:nowrap}
+.ojo{position:relative;z-index:2;flex:none;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.ojo .ico{width:19px;height:19px}
+.ojo .e-on{display:none}
+.num.ver .ojo .e-on{display:block}
+.num.ver .ojo .e-off{display:none}
+.banda{position:relative;z-index:1;height:40px;background:#0b0708;margin-top:18px}
+.firma{position:relative;z-index:1;display:flex;margin:12px 22px 0;height:32px;border-radius:6px;background:repeating-linear-gradient(135deg,#efe6e7 0 6px,#e3d6d8 6px 12px);color:#2a1a1d;align-items:center;justify-content:space-between;padding:0 12px}
+.firma .fm{font-family:"Brush Script MT","Segoe Script",cursive;font-size:17px}
+.firma .cvv{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;font-size:14px;background:#fff;border-radius:5px;padding:3px 8px}
+.atc{position:relative;z-index:1;margin:10px 22px 0;font-size:12.5px;line-height:1.4;opacity:.95}
+.atc b{font-weight:800}
+.pie .ne{display:inline-block;margin-right:6px;padding:1px 5px;border-radius:4px;border:1px solid rgba(255,255,255,.45);color:rgba(255,255,255,.6);font-weight:800;letter-spacing:.08em}
+.pie b{font-weight:500;font-family:ui-monospace,Menlo,Consolas,monospace}
+.pie{position:absolute;z-index:1;left:22px;bottom:10px;font-size:10px;color:rgba(255,255,255,.36);letter-spacing:.03em}
+.vertodos{width:100%;margin:2px 0 12px;height:44px;border-radius:12px;border:1px solid var(--line);background:#1f1417;color:var(--rosa);font-size:14px;font-weight:700;cursor:pointer}
+.row.mov{cursor:pointer}
+.row .m{text-align:right}
+.row .m small{display:block;margin-top:3px;font-size:12px;font-weight:700;color:var(--rosa)}
+.row .t small.tag{display:inline-block;margin-top:3px;padding:1px 8px;border-radius:8px;background:#2a1a1e;color:var(--rosa);font-size:11.5px;font-weight:700}
+.sheet-bg{position:fixed;inset:0;z-index:40;background:rgba(5,2,3,.72);display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-width:430px;max-height:92vh;overflow:auto;background:#1A1214;border:1px solid var(--line);border-bottom:0;border-radius:26px 26px 0 0;
+  padding:24px 20px calc(22px + env(safe-area-inset-bottom));animation:sube .28s ease-out}
+@keyframes sube{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sh-ico{width:64px;height:64px;border-radius:20px;background:#2A1A1E;color:var(--rosa);display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.sh-ico .ico{width:30px;height:30px}
+.sh-nom{text-align:center;font-size:21px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
+.sh-sub{text-align:center;color:var(--mut);font-size:14px;margin-top:4px}
+.sh-imp{text-align:center;font-size:36px;font-weight:800;letter-spacing:-.02em;margin:12px 0 16px}
+.sh-msg{background:#241619;border:1px solid #3a2227;border-radius:18px;padding:16px 18px;margin-bottom:14px}
+.sh-msg small{color:var(--rosa);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.sh-msg .cp{display:inline-block;padding:0 9px;border-radius:8px;border:1px dashed rgba(232,145,153,.85);background:rgba(232,145,153,.14);color:#fff;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.95em;font-weight:700;cursor:pointer}
+.sh-msg .cph{display:block;margin-top:10px;font-size:12.5px;color:var(--rosa);font-weight:600}
+.sh-msg p{margin-top:8px;font-size:19px;line-height:1.45;font-weight:600}
+.sh-meta{display:flex;justify-content:space-between;padding:11px 2px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+.sh-meta b{color:var(--txt);font-weight:600}
+.sheet .btn{width:100%;margin-top:14px}
+.sw{flex:none;width:52px;height:30px;border-radius:15px;border:0;background:#3a2a2e;position:relative;cursor:pointer;transition:background .2s}
+.sw i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw.on{background:var(--rojo2)}
+.sw.on i{transform:translateX(22px)}
+.toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translate(-50%,14px);z-index:90;
+  display:flex;align-items:center;gap:9px;padding:12px 18px;border-radius:14px;background:#201316;border:1px solid #4a2a2f;color:var(--txt);
+  font-size:13.5px;font-weight:800;letter-spacing:.05em;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast svg{width:18px;height:18px;flex:none;stroke:var(--ok)}
+.pronto{margin-top:30px;text-align:center;color:var(--mut);font-size:15px;line-height:1.6}
+.admbar{display:flex;align-items:center;gap:10px;margin:-18px -18px 14px;padding:9px 18px;background:repeating-linear-gradient(135deg,#7d0f1a 0 14px,#5e0b13 14px 28px);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.admbar b{padding:2px 7px;border-radius:5px;border:1px solid rgba(255,255,255,.55);font-weight:800}
+body.adm::before{background:radial-gradient(120% 55% at 80% -10%,rgba(232,145,153,.16),transparent 60%),
+  radial-gradient(90% 45% at 0% 100%,rgba(209,14,38,.22),transparent 60%),repeating-linear-gradient(135deg,rgba(255,255,255,.018) 0 2px,transparent 2px 16px)}
+.card.adm{background:linear-gradient(135deg,#271a1d 0%,#130c0e 60%,#0a0607 100%);border:1px solid #5a2a31;box-shadow:0 14px 40px rgba(0,0,0,.55)}
+.card.adm::after{background:rgba(232,145,153,.07)}
+.saldo.grande .cant{font-size:34px}
+.saldo.grande .cant span{font-size:20px}
+.chip{display:inline-block;padding:3px 9px;border-radius:6px;border:1px solid rgba(255,179,187,.5);font-size:11px;font-weight:800;letter-spacing:.14em;color:#FFB3BB}
+.volver{display:block;text-align:center;color:var(--mut);font-size:14.5px;font-weight:600;text-decoration:none;padding:14px 0 4px}
+.pie a{display:inline-block;padding:6px 2px;color:inherit;font-family:ui-monospace,Menlo,Consolas,monospace;text-decoration:underline dotted rgba(255,255,255,.5);text-underline-offset:3px}
+.campo{position:relative}
+.lbl{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:6px}
+.lbl label{margin:0}
+.lbl .ayuda{height:32px;padding:0 15px;border-radius:10px;border:1px solid rgba(232,145,153,.7);background:rgba(232,145,153,.12);color:var(--rosa);font-size:13px;font-weight:800;cursor:pointer}
+.lbl .ayuda:active{transform:scale(.96)}
+.campo .ayuda{position:absolute;right:8px;top:8px;height:36px;padding:0 12px;border-radius:11px;border:1px solid rgba(232,145,153,.7);
+  background:rgba(232,145,153,.12);color:var(--rosa);font-size:13px;font-weight:800;cursor:pointer}
+.campo .ayuda:active{transform:scale(.96)}
+#fe{margin-top:4px;padding:4px 0 16px;gap:12px}
+.hint{font-size:12.5px;color:var(--mut);margin-top:6px}
+.contactos{display:flex;gap:12px;overflow-x:auto;padding:6px 2px 10px;margin:0 -2px;scrollbar-width:none}
+.contactos::-webkit-scrollbar{display:none}
+.ct{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;width:68px;background:none;border:0;color:var(--txt);font-size:12px;font-weight:600;cursor:pointer}
+.ct i{width:52px;height:52px;border-radius:50%;background:#2A1A1E;border:1px solid #4a2a2f;color:var(--rosa);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:19px;font-weight:800}
+.ct:active i{transform:scale(.94)}
+.ct i{overflow:hidden;padding:0;border:2px solid rgba(232,145,153,.55)}
+.ct i svg{width:100%;height:100%}
+.envok{display:flex;flex-direction:column;align-items:center;text-align:center;padding:30px 8px 10px}
+.envok .tic{width:76px;height:76px;border-radius:50%;background:rgba(98,211,148,.14);border:2px solid var(--ok);display:flex;align-items:center;justify-content:center;margin-bottom:16px;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+.envok .tic svg{width:38px;height:38px;stroke:var(--ok);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.envok h2{margin-bottom:4px}
+.envok .imp{font-size:34px;font-weight:800;letter-spacing:-.02em;margin:10px 0 4px}
+.envok p{color:var(--mut);font-size:15px}
+.envok .btn{width:100%;margin-top:22px}
+.envok .btn.sec{background:#1f1417;border:1px solid var(--line);color:var(--rosa);margin-top:10px}
+.flagbox{border-color:#5a2a31;background:linear-gradient(180deg,#241619,#1A1214)}
+.flagbox p{color:var(--mut);font-size:14.5px;line-height:1.45;margin:2px 0 12px}
+.flagline{display:flex;align-items:center;justify-content:center;padding:14px 10px;border-radius:14px;border:1px dashed rgba(232,145,153,.7);background:rgba(232,145,153,.08);
+  font-family:ui-monospace,"IBM Plex Mono",Menlo,Consolas,monospace;font-size:16.5px;font-weight:700;color:#fff;letter-spacing:.02em;text-align:center;word-break:break-all}
+.mini.wide{display:block;width:100%;height:46px;margin:12px 0 16px;font-size:15px;border-radius:14px}
+.flagbox h3.sep{border-top:1px solid var(--line);margin-top:6px;padding-top:16px}
+#fr{margin-top:6px;padding-bottom:16px;gap:12px}
+.hecho{display:flex;align-items:center;gap:12px;padding:6px 0 14px}
+.hecho .tic2{flex:none;width:44px;height:44px;border-radius:50%;background:rgba(98,211,148,.14);border:2px solid var(--ok);display:flex;align-items:center;justify-content:center}
+.hecho .tic2 svg{width:22px;height:22px;stroke:var(--ok);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.hecho b{display:block;font-size:16px}
+.hecho small{color:var(--mut);font-size:13.5px}
+.final{position:fixed;inset:0;z-index:60;overflow-y:auto;background:#050203;display:flex;justify-content:center}
+.final::before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 4px),radial-gradient(90% 50% at 50% 0%,rgba(209,14,38,.45),transparent 70%)}
+.final .in{position:relative;width:100%;max-width:430px;padding:34px 22px calc(34px + env(safe-area-inset-bottom));text-align:center}
+.final .av{width:108px;height:108px;margin:0 auto 18px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 3px #E31331,0 0 38px rgba(227,19,49,.7)}
+.final .av svg{width:100%;height:100%}
+.glitch{position:relative;font-size:38px;line-height:1.05;font-weight:900;letter-spacing:-.02em;color:#fff;text-transform:uppercase}
+.glitch::before,.glitch::after{content:attr(data-t);position:absolute;left:0;right:0;top:0;overflow:hidden}
+.glitch::before{color:#ff2a4a;transform:translate(-2px,0);clip-path:inset(0 0 55% 0);animation:gl1 2.6s steps(1) infinite}
+.glitch::after{color:#62D3E8;transform:translate(2px,0);clip-path:inset(55% 0 0 0);animation:gl2 2.1s steps(1) infinite}
+@keyframes gl1{0%,86%{transform:translate(-2px,0)}88%{transform:translate(5px,-2px)}92%{transform:translate(-6px,1px)}100%{transform:translate(-2px,0)}}
+@keyframes gl2{0%,78%{transform:translate(2px,0)}80%{transform:translate(-5px,2px)}85%{transform:translate(6px,-1px)}100%{transform:translate(2px,0)}}
+.final .sub{margin-top:12px;color:#d9b8bd;font-size:16px;line-height:1.45}
+.final .sub b{color:#fff}
+.final .bote{display:inline-block;margin-top:14px;padding:8px 16px;border-radius:12px;border:1px solid rgba(98,211,148,.6);background:rgba(98,211,148,.1);color:var(--ok);font-weight:800;font-size:18px}
+.final .enc{margin-top:22px;text-align:left;border:1px solid #3a2227;border-radius:18px;background:rgba(26,18,20,.85);padding:6px 16px}
+.final .enc h3{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--rosa);padding:12px 0 4px}
+.final .enc div{padding:11px 0;border-top:1px solid #2E2023;font-size:14.5px;line-height:1.4}
+.final .enc div b{display:block;font-size:15px;margin-bottom:2px}
+.final .enc div span{color:var(--mut)}
+.final .oro{margin-top:18px;padding:16px;border-radius:16px;background:linear-gradient(135deg,#E31331,#991B1C);font-size:17px;font-weight:800;line-height:1.35}
+.final .oro small{display:block;margin-top:6px;font-weight:600;font-size:13.5px;opacity:.9}
+.final .fin-min{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center}
+.final .otravez{margin-top:18px;background:none;border:0;color:#8a6f74;font-size:14px;font-weight:600;text-decoration:underline;padding:10px;cursor:pointer}
+.final .btn{width:100%;margin-top:14px}
+.final .btn.sec{background:#1f1417;border:1px solid var(--line);color:var(--rosa);margin-top:10px}
+.row .i.av{padding:0;overflow:hidden;border-radius:50%;background:none}
+.row .i.av svg{width:100%;height:100%}
+.sh-ico.av{padding:0;overflow:hidden;border-radius:50%;background:none}
+.sh-ico.av svg{width:100%;height:100%}
+#sh-accion{margin:0 0 14px}
+.term{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;background:#050806;color:#cfe9d6;font-family:ui-monospace,"IBM Plex Mono",Menlo,Consolas,monospace}
+.term .tbar{flex:none;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:#0d1410;border-bottom:1px solid #1d2b22}
+.term .dots{display:flex;gap:6px}
+.term .dots i{width:10px;height:10px;border-radius:50%;background:#E31331}
+.term .dots i:nth-child(2){background:#E8B65A}.term .dots i:nth-child(3){background:#62D394}
+.term .tbar b{flex:1;font-size:12.5px;font-weight:600;color:#8fb59d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.term .tx{flex:none;height:34px;padding:0 12px;border-radius:9px;border:1px solid #2a3c30;background:#101a14;color:#cfe9d6;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.term .tbody{flex:1;overflow-y:auto;padding:16px 16px 28px;font-size:13.5px;line-height:1.5}
+.term .ln{white-space:pre-wrap;word-break:break-word;min-height:1.5em}
+.term .ln.ok{color:#62D394}.term .ln.mal{color:#FF7A8A}.term .ln.dim{color:#6f8d7a}.term .ln.eco{color:#fff}.term .ln.tit{color:#E89199;font-weight:700}
+.term .ln.hit{color:#62D394;font-weight:800;font-size:15px}
+.term .tin{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.term .tin .pr{color:#62D394}
+.term .tin .fila{display:flex;gap:8px}
+.term .tin input{flex:1;height:46px;border-radius:10px;border:1px solid #2a3c30;background:#0a110d;color:#fff;font-family:inherit;font-size:16px;padding:0 12px}
+.term .tin input:focus{border-color:#62D394}
+.term .tin button,.term .tacc button{height:46px;padding:0 16px;border-radius:10px;border:1px solid #62D394;background:rgba(98,211,148,.14);color:#62D394;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.term .tacc{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.term .tacc button.s{border-color:#2a3c30;background:#101a14;color:#cfe9d6}
+.term .barra{color:#E8B65A}
+.mill{position:fixed;inset:0;z-index:65;overflow:hidden;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 38%,#E31331 0%,#7a1118 42%,#0a0405 100%)}
+.mill .rayos{position:absolute;left:50%;top:38%;width:230vmax;height:230vmax;margin:-115vmax 0 0 -115vmax;opacity:.22;pointer-events:none;
+  background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.9) 0 5deg,transparent 5deg 15deg);
+  -webkit-mask-image:radial-gradient(circle,#000 0,transparent 42%);mask-image:radial-gradient(circle,#000 0,transparent 42%);animation:giro 26s linear infinite}
+@keyframes giro{to{transform:rotate(360deg)}}
+.lluvia{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.bill{position:absolute;top:-70px;width:48px;height:23px;border-radius:5px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#a8efc0,#3da66a);border:1px solid rgba(255,255,255,.55);color:#0d4a2a;font-weight:900;font-size:14px;
+  box-shadow:0 3px 10px rgba(0,0,0,.35);animation:caer linear infinite}
+.bill.c{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b8,#E8B65A);border-color:#fff3b8;color:#7a5410}
+@keyframes caer{0%{transform:translate3d(0,0,0) rotate(var(--r0))}100%{transform:translate3d(var(--dx),calc(100vh + 140px),0) rotate(var(--r1))}}
+.mill .mc{position:relative;z-index:2;width:100%;max-width:430px;padding:0 24px;text-align:center}
+.m-pre{font-size:14px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#FFD3D9;animation:subir .6s .1s both}
+.m-tit{margin-top:10px;font-size:46px;line-height:1;font-weight:900;letter-spacing:-.03em;text-transform:uppercase;
+  background:linear-gradient(100deg,#fff 0%,#fff 35%,#FFB3BB 48%,#fff 60%,#fff 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 24px rgba(0,0,0,.55));animation:subir .6s .25s both,brilloT 2.8s 1s ease-in-out infinite}
+@keyframes brilloT{0%{background-position:120% 0}60%,100%{background-position:-60% 0}}
+@keyframes subir{from{opacity:0;transform:translateY(24px) scale(.9)}to{opacity:1;transform:none}}
+.m-cant{margin-top:22px;font-size:40px;font-weight:900;letter-spacing:-.02em;color:#fff;text-shadow:0 0 28px rgba(255,255,255,.55);animation:subir .6s .5s both;font-variant-numeric:tabular-nums}
+.m-sub{margin-top:10px;color:#FFD3D9;font-size:16px;animation:subir .6s .7s both}
+.mill .btn{margin-top:30px;width:100%;background:#fff;color:#A8101D;box-shadow:0 8px 30px rgba(0,0,0,.4);animation:subir .6s .9s both}
+.final .mx{position:fixed;inset:0;width:100%;height:100%;opacity:.5;pointer-events:none}
+.final .in{z-index:2}
+.fin-seq{text-align:left;font-family:ui-monospace,"IBM Plex Mono",Menlo,Consolas,monospace;font-size:14px;line-height:1.7;color:#62D394}
+.fin-seq div{opacity:0;animation:aparece .01s forwards}
+.fin-seq .mal{color:#FF7A8A;font-weight:800;font-size:16px}
+@keyframes aparece{to{opacity:1}}
+.fin-boom{animation:impacto .7s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes impacto{0%{transform:scale(1.5);opacity:0}40%{transform:translate(-8px,4px) scale(1.05);opacity:1}55%{transform:translate(9px,-4px)}70%{transform:translate(-5px,2px)}100%{transform:none}}
+.stamp-pre{display:inline-block;margin-bottom:16px;padding:5px 12px;border-radius:7px;border:2px solid #62D394;color:#62D394;font-weight:800;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;transform:rotate(-3deg)}
+.glitch.big{font-size:50px;text-shadow:0 0 30px rgba(227,19,49,.8)}
+.flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:5}
+.flash.on{animation:destello .55s ease-out}
+@keyframes destello{0%{opacity:.95}100%{opacity:0}}
+.nav button{position:relative}
+.nav button.guia{color:#FF8A99}
+.nav button.guia .em{opacity:1;filter:drop-shadow(0 0 7px rgba(255,60,90,.95)) drop-shadow(0 0 16px rgba(227,19,49,.8));animation:salta 1.5s ease-in-out infinite}
+.nav button.guia::after{content:"";position:absolute;top:1px;left:50%;width:44px;height:44px;margin-left:-22px;border-radius:50%;border:2px solid rgba(255,90,110,.85);pointer-events:none;animation:onda 1.6s ease-out infinite}
+@keyframes onda{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.7);opacity:0}}
+@keyframes salta{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.row .m small.g{display:inline-block;padding:4px 11px;border-radius:10px;border:1px solid rgba(255,160,170,.7);background:linear-gradient(135deg,#FF2A4A,#C4101F);color:#fff;
+  box-shadow:0 0 14px rgba(227,19,49,.7);animation:latido 1.8s ease-in-out infinite}
+.splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(90% 55% at 50% 38%,rgba(209,14,38,.45),transparent 70%),#0F0A0B;transition:opacity .4s ease,visibility 0s linear .4s}
+.splash.fuera{opacity:0;visibility:hidden;pointer-events:none}
+.sp-in{display:flex;flex-direction:column;align-items:center;gap:18px}
+.sp-in img{width:104px;height:104px;border-radius:28px;box-shadow:0 12px 44px rgba(209,14,38,.6);animation:spLogo 1.1s ease-out both}
+@keyframes spLogo{0%{opacity:0;transform:scale(.72)}60%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}
+.sp-t{font-size:22px;font-weight:800;letter-spacing:-.01em;animation:spTxt .8s .25s ease-out both}
+@keyframes spTxt{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.sp-bar{width:120px;height:3px;border-radius:2px;background:#2E2023;overflow:hidden;margin-top:4px}
+.sp-bar i{display:block;height:100%;width:40%;border-radius:2px;background:linear-gradient(90deg,#E31331,#E89199);animation:spBar 1s ease-in-out infinite}
+@keyframes spBar{0%{transform:translateX(-110%)}100%{transform:translateX(300%)}}
+.sp-f{position:absolute;bottom:calc(26px + env(safe-area-inset-bottom));font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#6f5c60;font-weight:600}
+.notif{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));z-index:85;width:calc(100% - 20px);max-width:410px;display:flex;align-items:center;gap:12px;
+  padding:12px 14px;border-radius:20px;background:rgba(32,19,22,.96);border:1px solid #4a2a2f;box-shadow:0 14px 40px rgba(0,0,0,.6);cursor:pointer;
+  transform:translate(-50%,-140%);opacity:0;pointer-events:none;transition:transform .5s cubic-bezier(.2,1.1,.3,1),opacity .3s}
+.notif.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.notif img{width:42px;height:42px;border-radius:11px;flex:none}
+.notif .nt{min-width:0}
+.notif small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
+.notif b{display:block;font-size:15.5px;margin-top:1px}
+.notif span{display:block;font-size:13.5px;color:#d9c3c7;margin-top:1px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<div class="splash" id="splash" aria-hidden="true">
+  <div class="sp-in">
+    <img src="/logo.webp" alt="">
+    <div class="sp-t">Banco del Madroño</div>
+    <div class="sp-bar"><i></i></div>
+  </div>
+  <div class="sp-f">SECURØ Madrid</div>
+</div>
+<div class="notif" id="notif" role="alert" aria-live="assertive">
+  <img src="/logo.webp" alt="">
+  <div class="nt"><small>Banco del Madroño · ahora</small><b>Nuevo mensaje del banco</b><span>Tienes movimientos sin leer.</span></div>
+</div>
+
+<!-- ============ ACCESO ============ -->
+<main id="login" class="app login">
+  <div class="brand">
+    <img src="/logo.webp" alt="SECURØ Madrid">
+    <h1><small>Banca online</small>Accede al Banco del Madroño</h1>
+    <p class="sub">Banco online madrileño. Seguridad 100%: tu dinero secur0.</p>
+  </div>
+  <form id="f" autocomplete="off">
+    <div><label for="u">Usuario</label><input id="u" name="u" autocapitalize="none" autocorrect="off" spellcheck="false"></div>
+    <div><label for="p">Contraseña</label><input id="p" name="p" type="password"></div>
+    <div class="err" id="err" role="alert"></div>
+    <button class="btn" type="submit">Entrar</button>
+  </form>
+  <div class="spacer"></div>
+  <div class="demo">Tu usuario<br>Usuario: <b>osoperezoso</b><br>Contraseña: <b>secur0</b></div>
+  <div class="foot">SECURØ Madrid · Evento introductorio</div>
+</main>
+
+<!-- ============ ACCESO DEL PERSONAL ============ -->
+<main id="admin-login" class="app login hide">
+  <div class="brand">
+    <img src="/logo.webp" alt="SECURØ Madrid">
+    <h1><small>Acceso interno</small>Panel del personal</h1>
+    <p class="sub">Solo personal del banco. Tu actividad queda registrada.</p>
+    <span class="chip">ZONA RESTRINGIDA</span>
+  </div>
+  <form id="fa" autocomplete="off">
+    <div><label for="au">Usuario</label><input id="au" name="au" autocapitalize="none" autocorrect="off" spellcheck="false"></div>
+    <div><label for="ap">Contraseña</label><input id="ap" name="ap" type="password"></div>
+    <div class="err" id="aerr" role="alert"></div>
+    <button class="btn" type="submit">Acceder</button>
+  </form>
+  <div class="spacer"></div>
+  <a class="volver" id="volver" href="#">&larr; Volver a la banca</a>
+  <div class="foot">Banco del Madroño · Sistemas internos</div>
+</main>
+
+<!-- ============ BANCA ============ -->
+<main id="banca" class="app hide">
+  <div class="admbar hide" id="admbar"><b>Zona restringida</b><span>Panel del personal</span></div>
+  <div class="top">
+    <div class="logo"><img src="/logo.webp" alt=""><span>Banco del Madroño</span></div>
+    <div class="who"><button class="salir" id="salir" aria-label="Salir de la app"><svg class="ico" viewBox="0 0 24 24"><path d="M9 4H5v16h4"/><path d="M16 8l4 4-4 4M20 12H10"/></svg>Salir</button><div class="avatar" id="avatar"><svg viewBox="0 0 100 100" role="img" aria-label="Oso Perezoso"><clipPath id="ca"><circle cx="50" cy="50" r="50"/></clipPath><g clip-path="url(#ca)"><rect width="100" height="100" fill="#FFE1DA"/><circle cx="25" cy="30" r="13" fill="#B3121F"/><circle cx="25" cy="30" r="6.5" fill="#E89199"/><circle cx="75" cy="30" r="13" fill="#B3121F"/><circle cx="75" cy="30" r="6.5" fill="#E89199"/><ellipse cx="50" cy="56" rx="33" ry="30" fill="#E31331"/><circle cx="29" cy="64" r="5.5" fill="#E89199" opacity=".75"/><circle cx="71" cy="64" r="5.5" fill="#E89199" opacity=".75"/><ellipse cx="50" cy="66" rx="16" ry="12" fill="#FFD9BE"/><circle cx="37" cy="50" r="3.6" fill="#2A0A0E"/><circle cx="63" cy="50" r="3.6" fill="#2A0A0E"/><circle cx="38.2" cy="48.8" r="1.1" fill="#fff"/><circle cx="64.2" cy="48.8" r="1.1" fill="#fff"/><ellipse cx="50" cy="61" rx="6" ry="4.4" fill="#2A0A0E"/><ellipse cx="48.3" cy="59.6" rx="1.8" ry="1" fill="#fff" opacity=".55"/><path d="M50 65 v4 M50 69 q-4.5 4 -9 .5 M50 69 q4.5 4 9 .5" stroke="#2A0A0E" stroke-width="2.2" fill="none" stroke-linecap="round"/></g></svg></div></div>
+  </div>
+
+  <section id="v-inicio">
+    <h2 id="hola">Hola, Oso</h2>
+    <div class="saldo" id="saldo-box"><small id="saldo-l">Saldo disponible</small><div class="cant" id="saldo">1.500,00<span>€</span></div></div>
+    <div class="box flagbox hide" id="flagbox">
+      <div id="fl-pre">
+        <h3>¡Eres millonario!</h3>
+        <p>Has encontrado los fallos del banco y ahora el Oso es rico. Esta es tu bandera:</p>
+        <div class="flagline" id="fl-code"></div>
+        <button class="mini wide" id="copiar-flag" type="button">Copiar bandera</button>
+        <h3 class="sep">Reportar el fallo</h3>
+        <form id="fr" autocomplete="off" novalidate>
+          <div><div class="lbl"><label for="r-flag">Pega aquí tu bandera</label><button class="ayuda" id="pegar-flag" type="button">Pegar</button></div>
+            <input id="r-flag" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="SECURØ{...}"></div>
+          <div class="err" id="rerr" role="alert"></div>
+          <button class="btn" type="submit">Enviar reporte</button>
+        </form>
+      </div>
+      <div id="fl-post" class="hide">
+        <div class="hecho"><div class="tic2"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div><b>Reporte enviado</b><small>Fallo aceptado. Buen trabajo, señor Oso.</small></div></div>
+        <button class="btn" id="ver-final" type="button">Ver pantalla final</button>
+      </div>
+    </div>
+    <div class="card" id="card-ini">
+      <div class="r1"><span>Banco del Madroño</span><span id="ci-v">VISA</span></div>
+      <svg class="sym" viewBox="0 0 102.5 110" aria-label="SECURØ" role="img"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.61044 43.6598C1.59793 44.6709 2.19006 45.5894 3.11189 45.9894C14.3694 50.8747 84.6359 81.3714 98.2515 87.2807C98.7602 87.5018 99.3453 87.4517 99.8099 87.148C100.275 86.8442 100.559 86.3271 100.566 85.7692C100.625 80.9784 100.753 70.6269 100.803 66.5814C100.815 65.5703 100.223 64.6518 99.3015 64.2518C88.044 59.3665 17.7775 28.8698 4.16188 22.9605C3.65314 22.7394 3.0681 22.7895 2.60344 23.0932C2.13794 23.397 1.85467 23.9141 1.84777 24.472C1.78851 29.2628 1.66048 39.6143 1.61044 43.6598Z" fill="white"/><path fill-rule="evenodd" clip-rule="evenodd" d="M14.4346 3.02549C13.2681 3.07036 12.2874 3.9193 12.0724 5.07143C11.8583 6.22357 12.4671 7.37129 13.539 7.83516C35.0275 17.1386 84.3407 38.4882 98.7672 44.7334C99.4025 45.0085 100.141 44.8607 100.622 44.3614C101.104 43.862 101.228 43.1165 100.934 42.4871C97.6671 35.4988 91.0976 21.4452 89.4099 17.8359C89.1503 17.2808 88.6985 16.841 88.1377 16.5978C83.9336 14.7781 65.5856 6.83431 57.3787 3.2812C54.7502 2.14407 51.9027 1.60899 49.0423 1.71773C41.3967 2.00627 25.3181 2.61464 14.4346 3.02549Z" fill="white"/><path fill-rule="evenodd" clip-rule="evenodd" d="M87.9787 107.217C89.1452 107.172 90.1259 106.323 90.3409 105.171C90.555 104.019 89.9463 102.871 88.8743 102.407C67.3859 93.1036 18.0726 71.754 3.64616 65.5088C3.01079 65.2337 2.2719 65.3814 1.79102 65.8808C1.3093 66.3802 1.18515 67.1257 1.47884 67.7551C4.7462 74.7434 11.3158 88.797 13.0034 92.4063C13.263 92.9614 13.7148 93.4012 14.2756 93.6443C18.4797 95.4641 36.8278 103.408 45.0346 106.961C47.6631 108.098 50.5106 108.633 53.371 108.524C61.0166 108.236 77.0952 107.628 87.9787 107.217Z" fill="white"/></svg>
+      <div class="num" id="ci-num">5301 &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; 0027</div>
+      <div class="r3"><span id="ci-n1">OSO PEREZOSO</span><span id="ci-n2">12/29</span></div>
+    </div>
+    <div class="box">
+      <h3>Últimos movimientos</h3>
+      <div id="lista-inicio"></div>
+      <button class="vertodos" id="ver-todos" type="button">Ver todos los movimientos</button>
+    </div>
+  </section>
+
+  <section id="v-mov" class="hide">
+    <h2>Movimientos</h2>
+    <div class="box" id="lista-mov"></div>
+  </section>
+
+  <section id="v-tarjeta" class="hide">
+    <h2>Mi tarjeta</h2>
+    <div class="flip" id="flip" role="button" tabindex="0" aria-label="Girar la tarjeta">
+      <div class="flip-in">
+        <div class="card">
+          <div class="r1"><span>Banco del Madroño</span><span>VISA</span></div>
+          <svg class="sym" viewBox="0 0 102.5 110" aria-label="SECURØ" role="img"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.61044 43.6598C1.59793 44.6709 2.19006 45.5894 3.11189 45.9894C14.3694 50.8747 84.6359 81.3714 98.2515 87.2807C98.7602 87.5018 99.3453 87.4517 99.8099 87.148C100.275 86.8442 100.559 86.3271 100.566 85.7692C100.625 80.9784 100.753 70.6269 100.803 66.5814C100.815 65.5703 100.223 64.6518 99.3015 64.2518C88.044 59.3665 17.7775 28.8698 4.16188 22.9605C3.65314 22.7394 3.0681 22.7895 2.60344 23.0932C2.13794 23.397 1.85467 23.9141 1.84777 24.472C1.78851 29.2628 1.66048 39.6143 1.61044 43.6598Z" fill="white"/><path fill-rule="evenodd" clip-rule="evenodd" d="M14.4346 3.02549C13.2681 3.07036 12.2874 3.9193 12.0724 5.07143C11.8583 6.22357 12.4671 7.37129 13.539 7.83516C35.0275 17.1386 84.3407 38.4882 98.7672 44.7334C99.4025 45.0085 100.141 44.8607 100.622 44.3614C101.104 43.862 101.228 43.1165 100.934 42.4871C97.6671 35.4988 91.0976 21.4452 89.4099 17.8359C89.1503 17.2808 88.6985 16.841 88.1377 16.5978C83.9336 14.7781 65.5856 6.83431 57.3787 3.2812C54.7502 2.14407 51.9027 1.60899 49.0423 1.71773C41.3967 2.00627 25.3181 2.61464 14.4346 3.02549Z" fill="white"/><path fill-rule="evenodd" clip-rule="evenodd" d="M87.9787 107.217C89.1452 107.172 90.1259 106.323 90.3409 105.171C90.555 104.019 89.9463 102.871 88.8743 102.407C67.3859 93.1036 18.0726 71.754 3.64616 65.5088C3.01079 65.2337 2.2719 65.3814 1.79102 65.8808C1.3093 66.3802 1.18515 67.1257 1.47884 67.7551C4.7462 74.7434 11.3158 88.797 13.0034 92.4063C13.263 92.9614 13.7148 93.4012 14.2756 93.6443C18.4797 95.4641 36.8278 103.408 45.0346 106.961C47.6631 108.098 50.5106 108.633 53.371 108.524C61.0166 108.236 77.0952 107.628 87.9787 107.217Z" fill="white"/></svg>
+          <span class="vercvv" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg>Ver CVV</span>
+          <div class="num"><span id="num-txt">5301 &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; 0027</span><button class="ojo" id="ojo" type="button" aria-label="Ver el número de la tarjeta"><svg class="ico e-off" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg><svg class="ico e-on" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+          <div class="r3"><span>OSO PEREZOSO</span><span>12/29</span></div>
+        </div>
+        <div class="card back">
+          <div class="banda"></div>
+          <div class="firma"><span class="fm">Oso Perezoso</span><span class="cvv">CVV 315</span></div>
+          <p class="atc">Atención al cliente<br><b>900 027 027</b> · ayuda@madrono.lab</p>
+          <p class="pie"><span class="ne">NO ENTRAR</span> Personal del banco: acceso interno en <a href="#admin" id="lnk-admin">/admin</a></p>
+        </div>
+      </div>
+    </div>
+    <div class="box">
+      <h3>Tu cuenta</h3>
+      <div class="row" id="fila-iban" style="cursor:pointer">
+        <div class="i"><svg class="ico" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg></div>
+        <div class="t"><b>IBAN</b><small id="iban-txt"><span>ES58 0027 1500</span> <span>0612 3456 0027</span></small></div>
+        <button class="mini" id="copiar-iban" type="button">Copiar IBAN</button>
+      </div>
+      <div class="row">
+        <div class="i"><svg class="ico" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+        <div class="t"><b>Pagos online</b><small id="pagos-txt">Activados</small></div>
+        <button class="sw on" id="sw-pagos" type="button" role="switch" aria-checked="true" aria-label="Pagos online"><i></i></button>
+      </div>
+    </div>
+    <div class="box">
+      <h3>Datos personales</h3>
+      <div class="row dato" data-copy="Oso Perezoso Madroño" data-msg="NOMBRE COPIADO"><div class="i"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div><div class="t"><b>Nombre</b><small>Oso Perezoso Madroño</small></div></div>
+      <div class="row dato" data-copy="12345678Z" data-msg="DNI COPIADO"><div class="i"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.5-1.7 1.7-2.5 3-2.5s2.5.8 3 2.5M14.5 10h4M14.5 13.5h3"/></svg></div><div class="t"><b>DNI</b><small>12345678Z</small></div></div>
+      <div class="row dato" data-copy="27/03/1995" data-msg="FECHA COPIADA"><div class="i"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></div><div class="t"><b>Fecha de nacimiento</b><small>27/03/1995</small></div></div>
+      <div class="row dato" data-copy="Casa del Oso, Monte Abantos, San Lorenzo de El Escorial (Madrid)" data-msg="DIRECCIÓN COPIADA"><div class="i"><svg class="ico" viewBox="0 0 24 24"><path d="M12 21s-6-5.5-6-10a6 6 0 0 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg></div><div class="t"><b>Dirección</b><small>Casa del Oso · Monte Abantos,<br>San Lorenzo de El Escorial (Madrid)</small></div></div>
+      <div class="row dato" data-copy="600 027 027" data-msg="TELÉFONO COPIADO"><div class="i"><svg class="ico" viewBox="0 0 24 24"><path d="M6 4h3l1.5 4-2 1.5a11 11 0 0 0 6 6L16 13.5l4 1.5v3a2 2 0 0 1-2 2A15 15 0 0 1 4 6a2 2 0 0 1 2-2z"/></svg></div><div class="t"><b>Teléfono</b><small>600 027 027</small></div></div>
+      <div class="row dato" data-copy="osoperezoso@madrono.lab" data-msg="CORREO COPIADO"><div class="i"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 8l9 6 9-6"/></svg></div><div class="t"><b>Correo</b><small>osoperezoso@madrono.lab</small></div></div>
+    </div>
+  </section>
+
+  <section id="v-tadm" class="hide">
+    <h2>Cuenta del banco</h2>
+    <div class="box">
+      <h3>Datos de la cuenta</h3>
+      <div class="row"><div class="i"><svg class="ico" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg></div><div class="t"><b>IBAN</b><small><span>ES91 0000 0000</span> <span>0000 0000 0001</span></small></div></div>
+      <div class="row"><div class="i"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div><div class="t"><b>Titular</b><small>Banco del Madroño S.A.</small></div></div>
+      <div class="row"><div class="i"><svg class="ico" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><div class="t"><b>Acceso</b><small>Empleado · admin</small></div></div>
+      <div class="row"><div class="i"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></div><div class="t"><b>Última clave cambiada</b><small>Hace 3 años</small></div></div>
+    </div>
+  </section>
+
+  <section id="v-env" class="hide">
+    <h2>Enviar dinero</h2>
+    <div id="env-form">
+      <div class="box" id="caja-ct"><h3>Contactos</h3><div class="contactos" id="contactos"></div></div>
+      <div class="box">
+        <h3>Nueva transferencia</h3>
+        <form id="fe" autocomplete="off" novalidate>
+          <div><div class="lbl"><label for="e-iban">IBAN del destinatario</label><button class="ayuda" id="pegar" type="button">Pegar</button></div>
+            <input id="e-iban" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" placeholder="ES00 0000 0000 0000 0000 0000"></div>
+          <div><div class="lbl"><label for="e-imp">Importe</label><button class="ayuda" id="todo" type="button">Todo</button></div>
+            <input id="e-imp" inputmode="decimal" placeholder="0,00 €" autocomplete="off">
+            <div class="hint" id="e-disp"></div></div>
+          <div><label for="e-con">Concepto (opcional)</label><input id="e-con" maxlength="60" placeholder="Por ejemplo: la miel de este mes"></div>
+          <div class="err" id="eerr" role="alert"></div>
+          <button class="btn" type="submit">Enviar dinero</button>
+        </form>
+      </div>
+    </div>
+    <div class="envok hide" id="env-ok">
+      <div class="tic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h2>Envío realizado</h2>
+      <div class="imp" id="ok-imp"></div>
+      <p id="ok-para"></p>
+      <button class="btn" id="ok-mov" type="button">Ver movimientos</button>
+      <button class="btn sec" id="ok-otro" type="button">Hacer otro envío</button>
+    </div>
+  </section>
+
+  <section id="v-otra" class="hide"><h2 id="otra-t"></h2><p class="pronto">Esta parte llega en la siguiente fase.</p></section>
+
+  <div class="sheet-bg hide" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-nom">
+    <div class="sheet">
+      <div class="sh-ico" id="sh-ico"></div>
+      <div class="sh-nom" id="sh-nom"></div>
+      <div class="sh-sub" id="sh-sub"></div>
+      <div class="sh-imp" id="sh-imp"></div>
+      <div class="sh-msg"><small>Mensaje</small><p id="sh-msg"></p></div>
+      <button class="mini wide hide" id="sh-accion" type="button"></button>
+      <div class="sh-meta"><span>Fecha</span><b id="sh-fecha"></b></div>
+      <div class="sh-meta"><span>N.º de operación</span><b id="sh-ref"></b></div>
+      <button class="btn" id="sh-cerrar" type="button">Cerrar</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <nav class="nav">
+    <button class="on" data-v="inicio"><span class="em">🏠</span>Inicio</button>
+    <button data-v="Enviar"><span class="em">💸</span>Enviar</button>
+    <button data-v="Movimientos"><span class="em">📊</span>Movimientos</button>
+    <button data-v="Tarjeta"><span class="em">💳</span>Tarjeta</button>
+  </nav>
+</main>
+
+<section id="term" class="term hide" role="dialog" aria-modal="true" aria-label="Terminal de John the Bearipper">
+  <div class="tbar"><span class="dots"><i></i><i></i><i></i></span><b>john-the-bearipper — terminal</b><button class="tx" id="term-x" type="button">Cerrar</button></div>
+  <div class="tbody" id="tbody">
+    <div id="tout"></div>
+    <form class="tin hide" id="tform" autocomplete="off">
+      <div class="fila"><input id="tin" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Pega aquí el enlace" aria-label="Enlace para hackear la contraseña"><button type="submit">Ejecutar</button></div>
+    </form>
+    <div class="tacc hide" id="tacc">
+      <button type="button" id="t-cu">Copiar usuario</button>
+      <button type="button" id="t-cp">Copiar contraseña</button>
+      <button type="button" class="s" id="t-cerrar">Cerrar terminal</button>
+    </div>
+  </div>
+</section>
+
+<section id="mill" class="mill hide" role="dialog" aria-modal="true" aria-labelledby="m-tit">
+  <div class="rayos"></div>
+  <div class="lluvia" id="lluvia" aria-hidden="true"></div>
+  <div class="mc">
+    <div class="m-pre">¡Lo has conseguido!</div>
+    <h1 class="m-tit" id="m-tit">¡Eres millonario!</h1>
+    <div class="m-cant" id="m-cant">1.500,00 €</div>
+    <p class="m-sub">El Oso Perezoso ya no es tan perezoso.</p>
+    <button class="btn" id="m-ok" type="button">Ver mi bandera</button>
+  </div>
+</section>
+
+<section id="final" class="final hide" role="dialog" aria-modal="true" aria-labelledby="fin-t">
+  <canvas id="mx" class="mx" aria-hidden="true"></canvas>
+  <div class="in fin-min">
+    <div id="fin-seq" class="fin-seq"></div>
+    <div id="fin-boom" class="fin-boom hide">
+      <div class="stamp-pre">Acceso total conseguido</div>
+      <h1 class="glitch big" id="fin-t" data-t="¡Web hackeada!">¡Web hackeada!</h1>
+      <div class="oro">Esto solo se hace donde tienes permiso.</div>
+      <button class="btn" id="fin-volver" type="button">Volver al banco</button>
+      <button class="otravez" id="fin-reiniciar" type="button">Jugar otra vez</button>
+    </div>
+  </div>
+  <div class="flash" id="flash"></div>
+</section>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var estado=(function(){
+    var d={ibanCopiado:'',pagos:true,sesion:null,saldo:{oso:1500,admin:100000000},extra:{oso:[],admin:[]},hackeada:false,flagCopiada:'',crack:false,celebrado:false,guia:0};
+    try{ var j=JSON.parse(sessionStorage.getItem('bm-st')||'null'); if(j){ if(j.ibanCopiado) d.ibanCopiado=j.ibanCopiado; if(j.sesion) d.sesion=j.sesion; if(j.saldo) d.saldo=j.saldo; if(j.extra) d.extra=j.extra; if(j.hackeada) d.hackeada=true; if(j.crack) d.crack=true; if(j.celebrado) d.celebrado=true; if(typeof j.guia==='number') d.guia=j.guia; if(j.flagCopiada) d.flagCopiada=j.flagCopiada; } }catch(e){}
+    return d;
+  })();
+  function guardar(){ try{ sessionStorage.setItem('bm-st',JSON.stringify({ibanCopiado:estado.ibanCopiado,sesion:estado.sesion,saldo:estado.saldo,extra:estado.extra,hackeada:estado.hackeada,crack:estado.crack,celebrado:estado.celebrado,guia:estado.guia,flagCopiada:estado.flagCopiada})); }catch(e){} }
+  function rutaAdmin(){ return /^#\/?admin\/?$/i.test(location.hash)||/\/admin\/?$/i.test(location.pathname); }
+  function irBase(){
+    if(/\/admin\/?$/i.test(location.pathname)){ location.href=location.pathname.replace(/admin\/?$/i,''); }
+    else if(location.hash){ location.hash=''; }
+    else refrescar();
+  }
+  var AV_OSO=$('avatar').innerHTML;
+  var AV_ADM='<svg viewBox="0 0 100 100" role="img" aria-label="Admin"><clipPath id="cb"><circle cx="50" cy="50" r="50"/></clipPath><g clip-path="url(#cb)"><rect width="100" height="100" fill="#3A1A1F"/><g transform="translate(5,7) scale(.9)"><path d="M12 104 q4 -26 38 -22 q34 -4 38 22z" fill="#15090B"/><path d="M38 82 l12 12 l12 -12 l-4 -2 l-8 6 l-8 -6z" fill="#fff"/><circle cx="25" cy="30" r="13" fill="#B3121F"/><circle cx="25" cy="30" r="6.5" fill="#E89199"/><circle cx="75" cy="30" r="13" fill="#B3121F"/><circle cx="75" cy="30" r="6.5" fill="#E89199"/><ellipse cx="50" cy="56" rx="33" ry="30" fill="#E31331"/><circle cx="29" cy="64" r="5.5" fill="#E89199" opacity=".75"/><circle cx="71" cy="64" r="5.5" fill="#E89199" opacity=".75"/><ellipse cx="50" cy="66" rx="16" ry="12" fill="#FFD9BE"/><circle cx="37" cy="50" r="3.6" fill="#2A0A0E"/><circle cx="63" cy="50" r="3.6" fill="#2A0A0E"/><circle cx="38.2" cy="48.8" r="1.1" fill="#fff"/><circle cx="64.2" cy="48.8" r="1.1" fill="#fff"/><ellipse cx="50" cy="61" rx="6" ry="4.4" fill="#2A0A0E"/><ellipse cx="48.3" cy="59.6" rx="1.8" ry="1" fill="#fff" opacity=".55"/><path d="M50 65 v4 M50 69 q-4.5 4 -9 .5 M50 69 q4.5 4 9 .5" stroke="#2A0A0E" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="63" cy="50" r="8.5" fill="none" stroke="#E8B65A" stroke-width="2.2"/><path d="M63 58.5 q3 10 -2 18" stroke="#E8B65A" stroke-width="1.4" fill="none"/><rect x="31" y="3" width="38" height="22" rx="3" fill="#15090B"/><rect x="22" y="22" width="56" height="6" rx="3" fill="#15090B"/><rect x="31" y="17" width="38" height="5" fill="#E31331"/><path d="M50 90 l-13 -7 v14z M50 90 l13 -7 v14z" fill="#E31331" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/><circle cx="50" cy="90" r="3.6" fill="#8E1319"/></g></g></svg>';
+  function eurNum(n){ var a=Math.abs(n).toFixed(2).split('.'); return a[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.')+','+a[1]; }
+  function aplicarCuenta(c){
+    var adm=(c==='admin');
+    document.body.classList.toggle('adm',adm);
+    $('admbar').classList.toggle('hide',!adm);
+    $('avatar').innerHTML=adm?AV_ADM:AV_OSO;
+    $('hola').textContent=adm?'Hola, admin':'Hola, Oso';
+    $('saldo-l').textContent=adm?'Fondo de reserva':'Saldo disponible';
+    $('saldo').innerHTML=eurNum(estado.saldo[adm?'admin':'oso'])+'<span>€</span>';
+    $('saldo-box').classList.toggle('grande',adm);
+    $('card-ini').classList.toggle('adm',adm);
+    $('ci-v').textContent=adm?'RESERVA':'VISA';
+    $('ci-num').textContent=adm?'FONDO DE RESERVA':'5301 \u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022 0027';
+    $('ci-n1').textContent=adm?'ADMIN':'OSO PEREZOSO';
+    $('ci-n2').textContent=adm?'INTERNO':'12/29';
+    if(typeof pintarMov==='function') pintarMov();
+    if(typeof pintarBandera==='function') pintarBandera();
+    if(typeof comprobarMillonario==='function') comprobarMillonario();
+  }
+  function refrescar(){
+    var sn=estado.sesion, adminLogin=rutaAdmin()&&sn!=='admin';
+    var banca=!adminLogin&&sn!==null;
+    $('login').classList.toggle('hide',adminLogin||sn!==null);
+    $('admin-login').classList.toggle('hide',!adminLogin);
+    $('banca').classList.toggle('hide',!banca);
+    if(!banca) document.body.classList.remove('adm');
+    if(banca){ aplicarCuenta(sn); irA('inicio'); }
+    if(banca&&sn==='oso') programarNotif(); else ocultarNotif();
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',refrescar);
+  function limpiarError(){ $('err').classList.remove('on'); $('err').innerHTML=''; $('u').classList.remove('bad'); $('p').classList.remove('bad'); }
+  ['u','p'].forEach(function(i){ $(i).addEventListener('input',limpiarError); });
+  function mensajeError(caja,txt){
+    var e=$(caja); e.classList.remove('on'); void e.offsetWidth;
+    e.innerHTML='<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><span></span>';
+    e.lastChild.textContent=txt; e.classList.add('on');
+  }
+  $('f').addEventListener('submit',function(e){
+    e.preventDefault();
+    var u=$('u').value.trim(), p=$('p').value;
+    if(u==='osoperezoso' && p==='secur0'){
+      estado.sesion='oso'; guardar(); limpiarError(); refrescar();
+    }else{
+      mensajeError('err','Usuario o contraseña incorrectos.');
+      $('u').classList.add('bad'); $('p').classList.add('bad');
+    }
+  });
+  function limpiarErrorA(){ $('aerr').classList.remove('on'); $('au').classList.remove('bad'); $('ap').classList.remove('bad'); }
+  ['au','ap'].forEach(function(i){ $(i).addEventListener('input',limpiarErrorA); });
+  $('fa').addEventListener('submit',function(e){
+    e.preventDefault();
+    var u=$('au').value.trim(), p=$('ap').value;
+    if(!u||!p){ mensajeError('aerr','Escribe usuario y contraseña.'); return; }
+    if(u.toLowerCase()!=='admin'){ mensajeError('aerr','El usuario «'+u+'» no existe.'); $('au').classList.add('bad'); return; }
+    if(p!==CLAVE_ADMIN){ mensajeError('aerr','Contraseña incorrecta para admin.'); $('ap').classList.add('bad'); return; }
+    estado.sesion='admin'; guardar(); limpiarErrorA(); $('ap').value=''; refrescar();
+  });
+  $('volver').addEventListener('click',function(e){ e.preventDefault(); irBase(); });
+  $('salir').addEventListener('click',function(){
+    estado.sesion=null; guardar(); $('p').value='';
+    if(rutaAdmin()) irBase(); else refrescar();
+  });
+  var vistas={inicio:'v-inicio',Enviar:'v-env',Movimientos:'v-mov',Tarjeta:'v-tarjeta'};
+  var botones=document.querySelectorAll('.nav button');
+  function irA(v){
+    botones.forEach(function(x){x.classList.toggle('on',x.getAttribute('data-v')===v)});
+    if($('sheet')) $('sheet').classList.add('hide');
+    if(window.__taparNumero){ window.__taparNumero(); $('flip').classList.remove('vuelta'); }
+    ['v-inicio','v-env','v-mov','v-tarjeta','v-tadm','v-otra'].forEach(function(id){$(id).classList.add('hide')});
+    var dest=vistas[v]; if(v==='Tarjeta'&&estado.sesion==='admin') dest='v-tadm';
+    if(dest){ $(dest).classList.remove('hide'); }
+    else{ $('v-otra').classList.remove('hide'); $('otra-t').textContent=v; }
+    if(v==='Movimientos'&&estado.guia===0){ estado.guia=1; guardar(); }
+    if(v==='Movimientos'&&typeof ocultarNotif==='function') ocultarNotif();
+    if(v==='Enviar'&&typeof prepararEnviar==='function') prepararEnviar();
+    if(typeof actualizarGuia==='function') actualizarGuia();
+    window.scrollTo(0,0);
+  }
+  botones.forEach(function(b){ b.addEventListener('click',function(){ irA(b.getAttribute('data-v')); }); });
+
+  (function(){
+    var f=$('flip'), nt=$('num-txt'), numEl=nt.parentNode, tm=null, B='\u2022';
+    var oculto='5301 '+B+B+B+B+' '+B+B+B+B+' 0027', visible='5301 4872 9163 0027';
+    function girar(){ f.classList.toggle('vuelta'); }
+    f.addEventListener('click',girar);
+    f.addEventListener('keydown',function(e){ if(e.target===f&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); girar(); } });
+    function tapar(){ nt.textContent=oculto; numEl.classList.remove('ver'); clearTimeout(tm); }
+    $('ojo').addEventListener('click',function(e){
+      e.stopPropagation();
+      if(numEl.classList.contains('ver')){ tapar(); return; }
+      nt.textContent=visible; numEl.classList.add('ver');
+      clearTimeout(tm); tm=setTimeout(tapar,5000);
+    });
+    window.__taparNumero=tapar;
+  })();
+  var IC={
+    bug:'<path d="M9 8a3 3 0 0 1 6 0v1H9z"/><rect x="7.5" y="9" width="9" height="9" rx="4.5"/><path d="M12 9v9M4 12h3.5M16.5 12H20M5 7l3 2M19 7l-3 2M5 18l3-2M19 18l-3-2"/>',
+    cartera:'<rect x="3" y="7" width="18" height="12" rx="2"/><path d="M8 7V5h8v2"/>',
+    pan:'<path d="M4 11a8 5 0 0 1 16 0v1H4z"/><path d="M5 12v3a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-3"/>',
+    globo:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+    casa:'<path d="M4 11l8-6 8 6v8H4z"/><path d="M10 19v-5h4v5"/>',
+    carro:'<path d="M5 6h2l2 10h9l2-7H8"/><circle cx="10" cy="19" r="1"/><circle cx="17" cy="19" r="1"/>',
+    persona:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+    tarjeta:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/>',
+    soporte:'<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3.5" y="14" width="4" height="6" rx="1.5"/><rect x="16.5" y="14" width="4" height="6" rx="1.5"/>',
+    regalo:'<rect x="4" y="11" width="16" height="9" rx="1"/><rect x="3" y="8" width="18" height="3" rx="1"/><path d="M12 8v12M12 8c-2-4-6-3-5 0M12 8c2-4 6-3 5 0"/>'
+  };
+  var MOVA=[
+    {n:'Cafetería de la oficina',s:'Pago con tarjeta',f:'Hace 2 días',i:-45.5,ic:'pan',r:'INT-00402',m:'Café para el servidor. Sí, otra vez.'},
+    {n:'Licencias · Panel antiguo',s:'Pago con tarjeta',f:'Hace 6 días',i:-300,ic:'globo',r:'INT-00371',m:'Renovación del panel que nadie quiere tocar.'},
+    {n:'Miel & Madroños S.L.',s:'Pago a proveedores',f:'Hace 9 días',i:-12000,ic:'carro',r:'INT-00388',m:'Pedido trimestral de miel. De la buena, por favor.'},
+    {n:'Gerencia · Nota interna',s:'Aviso interno',f:'Hace 12 días',i:null,ic:'soporte',r:'INT-00417',m:'Recordatorio: cambiar la contraseña de admin. Esta semana, sin falta. (Lo mismo dijimos el año pasado.)'},
+    {n:'Tesorería · Fondo de reserva',s:'Ingreso interno',f:'Hace 30 días',i:100000000,ic:'cartera',r:'INT-00001',m:'Fondo inicial del banco. No tocar.'}
+  ];
+  var CLAVE_ADMIN='madrono123';
+  function movs(){ var c=estado.sesion==='admin'?'admin':'oso'; return estado.extra[c].concat(c==='admin'?MOVA:MOV); }
+  var MOV=[
+    {n:'Banco del Madroño · Actualización de tarjeta',s:'Aviso del banco',f:'Hace 2 minutos',i:null,ic:'tarjeta',r:'AV-00027',m:'Recuerde que ya puede ver su nueva tarjeta, señor Oso. Para pagos online, consulte su CVV.'},
+    {n:'Soporte Banco del Madroño',s:'Transferencia de prueba',f:'Hace 4 minutos',i:0.01,ic:'soporte',r:'OP-27061',m:'Mensaje interno enviado a su cuenta por error. El panel del personal sigue en /admin. Por favor, ignore este aviso, señor Oso.'},
+    {n:'John the Bearipper',s:'Bizum recibido · de Oso Hacker',f:'Hace 6 minutos',i:1,ic:'persona',av:'Oso Hacker',r:'OP-27124',m:'Señor Oso, este es el enlace para lo de hackear contraseñas.',accion:'Entrar a John the Bearipper'},
+    {n:'Bug Bounty · Programa Secur0 Madrid',s:'Transferencia recibida',f:'Hace 2 horas',i:350,ic:'bug',r:'OP-27118',m:'Informe aceptado: fallo en el login. Buen trabajo, señor Oso.'},
+    {n:'Oso Pardo',s:'Bizum recibido',f:'Hace 1 día',i:12,ic:'persona',r:'OP-27102',m:'Gracias por la comida, señor Oso.'},
+    {n:'Nómina · SECURØ',s:'Transferencia recibida',f:'Hace 3 días',i:1700,ic:'cartera',r:'OP-27066',m:'Nómina de diciembre. Gracias por su trabajo.'},
+    {n:'Bocadillo de Calamares · Plaza Mayor',s:'Pago con tarjeta',f:'Hace 4 días',i:-9.5,ic:'pan',r:'OP-27049',m:'Sin mensaje.'},
+    {n:'Dominio · madroño.lab',s:'Pago con tarjeta',f:'Hace 4 días',i:-12.5,ic:'globo',r:'OP-27048',m:'Renovación anual del dominio.'},
+    {n:'Tía Osa',s:'Bizum recibido',f:'Hace 5 días',i:50,ic:'regalo',r:'OP-27031',m:'Feliz Navidad, señor Oso. No se lo gaste todo en miel.'},
+    {n:'Alquiler · Casa del Oso, Silla de Felipe II',s:'Recibo domiciliado',f:'Hace 6 días',i:-620,ic:'casa',r:'OP-27020',m:'Recibo mensual. Gracias por vivir en el monte.'},
+    {n:'Supermercado',s:'Pago con tarjeta',f:'Hace 8 días',i:-58.4,ic:'carro',r:'OP-26990',m:'Sin mensaje.'}
+  ];
+  function eurf(n){
+    var a=Math.abs(n).toFixed(2).split('.'); var e=a[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+    return (n>0?'+':(n<0?'-':''))+e+','+a[1]+' €';
+  }
+  function svgi(k){ return '<svg class="ico" viewBox="0 0 24 24">'+IC[k]+'</svg>'; }
+  function filaMov(m,idx,detalle){
+    var d=document.createElement('div'); d.className='row mov'; d.setAttribute('data-i',idx);
+    d.setAttribute('role','button'); d.setAttribute('tabindex','0');
+    var amt=(m.i===null)?'<div class="m"><small>Ver detalle</small></div>'
+      :'<div class="m'+(m.i>0?' pos':'')+'">'+eurf(m.i)+((detalle||m.accion)?'<small>Ver detalle</small>':'')+'</div>';
+    d.innerHTML='<div class="i'+(m.av?' av':'')+'">'+(m.av?AV_CT[m.av]:svgi(m.ic))+'</div><div class="t"><b></b><small></small></div>'+amt;
+    d.querySelector('b').textContent=m.n; d.querySelector('.t small').textContent=m.f;
+    d.addEventListener('click',function(){ abrirFicha(idx); });
+    d.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); abrirFicha(idx); } });
+    return d;
+  }
+  function pintarMov(){
+    var li=$('lista-inicio'), lm=$('lista-mov'); li.innerHTML=''; lm.innerHTML='';
+    movs().slice(0,4).forEach(function(m,k){ li.appendChild(filaMov(m,k,false)); });
+    movs().forEach(function(m,k){ lm.appendChild(filaMov(m,k,true)); });
+    actualizarGuia();
+  }
+  /* ---------- ENVIAR ---------- */
+  var CUENTAS={
+    'ES5800271500061234560027':{n:'Oso Perezoso',c:'oso'},
+    'ES9100000000000000000001':{n:'Banco del Madroño · Reserva',c:'admin'},
+    'ES1200274400009876540011':{n:'Mamá Osa'},
+    'ES3300271900004567890042':{n:'Oso Pardo'},
+    'ES7000273300001122330073':{n:'Tía Osa'},
+    'ES8100276600003344000066':{n:'Oso Hacker'},
+    'ES2900277700005566000077':{n:'Papá Oso'}
+  };
+  var IBAN_DE={oso:'ES58 0027 1500 0612 3456 0027',admin:'ES91 0000 0000 0000 0000 0001'};
+  var CONTACTOS=[{n:'Mamá Osa',i:'ES12 0027 4400 0098 7654 0011'},{n:'Oso Pardo',i:'ES33 0027 1900 0045 6789 0042'},{n:'Tía Osa',i:'ES70 0027 3300 0011 2233 0073'},{n:'Oso Hacker',i:'ES81 0027 6600 0033 4400 0066'},{n:'Papá Oso',i:'ES29 0027 7700 0055 6600 0077'}];
+  function osoBase(fur,ear,cheek){
+    return '<ellipse cx="50" cy="56" rx="33" ry="30" fill="'+fur+'"/>'+
+      '<circle cx="29" cy="64" r="5.5" fill="'+cheek+'" opacity=".75"/><circle cx="71" cy="64" r="5.5" fill="'+cheek+'" opacity=".75"/>'+
+      '<ellipse cx="50" cy="66" rx="16" ry="12" fill="#FFD9BE"/>'+
+      '<circle cx="37" cy="50" r="3.6" fill="#2A0A0E"/><circle cx="63" cy="50" r="3.6" fill="#2A0A0E"/>'+
+      '<circle cx="38.2" cy="48.8" r="1.1" fill="#fff"/><circle cx="64.2" cy="48.8" r="1.1" fill="#fff"/>'+
+      '<ellipse cx="50" cy="61" rx="6" ry="4.4" fill="#2A0A0E"/><ellipse cx="48.3" cy="59.6" rx="1.8" ry="1" fill="#fff" opacity=".55"/>'+
+      '<path d="M50 65 v4 M50 69 q-4.5 4 -9 .5 M50 69 q4.5 4 9 .5" stroke="#2A0A0E" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+  }
+  function orejas(fur){ return '<circle cx="25" cy="30" r="13" fill="'+fur+'"/><circle cx="25" cy="30" r="6.5" fill="#E89199"/><circle cx="75" cy="30" r="13" fill="'+fur+'"/><circle cx="75" cy="30" r="6.5" fill="#E89199"/>'; }
+  function envolver(id,bg,cuerpo){ return '<svg viewBox="0 0 100 100" role="img" aria-hidden="true"><clipPath id="'+id+'"><circle cx="50" cy="50" r="50"/></clipPath><g clip-path="url(#'+id+')"><rect width="100" height="100" fill="'+bg+'"/>'+cuerpo+'</g></svg>'; }
+  var AV_CT={
+    'Mamá Osa':envolver('cm','#FFE3EA',
+      '<path d="M8 104 q4 -24 42 -20 q38 -4 42 20z" fill="#8E1F45"/>'+orejas('#F0475C')+osoBase('#F0475C','#E89199','#FF9FB0')+
+      '<path d="M32 46 l-4.5 -3.2 M37.5 44.6 l-1 -4.4 M68 46 l4.5 -3.2 M62.5 44.6 l1 -4.4" stroke="#2A0A0E" stroke-width="1.8" stroke-linecap="round"/>'+
+      '<path d="M30 19 l-15 -9 v18z M30 19 l15 -9 v18z" fill="#FF8FA3" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/><circle cx="30" cy="19" r="4" fill="#C2185B"/>'+
+      '<g fill="#fff" stroke="#E8D3D9" stroke-width=".6"><circle cx="29" cy="87" r="2.7"/><circle cx="34" cy="90.5" r="2.7"/><circle cx="40" cy="92.8" r="2.7"/><circle cx="46.5" cy="94" r="2.7"/><circle cx="53.5" cy="94" r="2.7"/><circle cx="60" cy="92.8" r="2.7"/><circle cx="66" cy="90.5" r="2.7"/><circle cx="71" cy="87" r="2.7"/></g>'),
+    'Oso Pardo':envolver('cp','#2A1A1E',
+      '<path d="M8 104 q4 -24 42 -20 q38 -4 42 20z" fill="#E31331"/><path d="M40 84 q10 8 20 0" stroke="#fff" stroke-width="2" fill="none"/>'+orejas('#9C5B33')+osoBase('#9C5B33','#E89199','#E89199')+
+      '<path d="M20 40 q-1 -28 30 -28 q31 0 30 28z" fill="#15090B"/><ellipse cx="50" cy="40" rx="37" ry="5.5" fill="#0c0607"/>'+
+      '<path d="M41 22 l18 -3 M41 28 l18 -3 M41 34 l18 -3" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="50" cy="12.6" r="2.4" fill="#E31331"/>'+
+      '<path d="M44 73 q6 5 12 0" stroke="#2A0A0E" stroke-width="0"/>'),
+    'Tía Osa':envolver('ct','#EBD3DE',
+      '<path d="M8 104 q4 -24 42 -20 q38 -4 42 20z" fill="#5E2A47"/>'+orejas('#C95A6B')+osoBase('#C95A6B','#E89199','#E89199')+
+      '<g fill="#F1E8EC"><circle cx="30" cy="27" r="9"/><circle cx="41" cy="20" r="9.5"/><circle cx="50" cy="17" r="10"/><circle cx="59" cy="20" r="9.5"/><circle cx="70" cy="27" r="9"/><circle cx="50" cy="8" r="7"/></g>'+
+      '<g fill="none" stroke="#7a1d3a" stroke-width="2"><circle cx="37" cy="50" r="8.2"/><circle cx="63" cy="50" r="8.2"/><path d="M45 50 q5 -3 10 0"/><path d="M29 49 l-7 -3 M71 49 l7 -3"/></g>'+
+      '<path d="M26 90 q24 14 48 0 l4 12 h-56z" fill="#E89199"/>'),
+    'Oso Hacker':envolver('ch','#0D1A13',
+      '<path d="M6 104 q4 -26 44 -22 q40 -4 44 22z" fill="#0b0b0e"/>'+
+      '<ellipse cx="50" cy="50" rx="43" ry="42" fill="#0b0b0e"/>'+osoBase('#E31331','#E89199','#E89199')+
+      '<path d="M15 50 q35 -42 70 0 q-35 -18 -70 0z" fill="#0b0b0e"/>'+
+      '<g fill="rgba(25,224,122,.38)" stroke="#19E07A" stroke-width="2.2"><rect x="26" y="43" width="20" height="13" rx="4.5"/><rect x="54" y="43" width="20" height="13" rx="4.5"/></g><path d="M46 49 h8" stroke="#19E07A" stroke-width="2.2"/>'+
+      '<path d="M30 47 l6 -2 M58 47 l6 -2" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>'+
+      '<path d="M22 104 l3 -16 q0 -3 3 -3 h44 q3 0 3 3 l3 16z" fill="#25252d" stroke="#3b3b46" stroke-width="1"/><circle cx="50" cy="94" r="3.4" fill="#19E07A"/><circle cx="50" cy="94" r="6.5" fill="#19E07A" opacity=".2"/>'),
+    'Papá Oso':envolver('cd','#E9DBC9',
+      '<path d="M6 104 q4 -26 44 -22 q40 -4 44 22z" fill="#3E4C63"/><path d="M34 83 q16 12 32 0 l1 6 q-17 12 -34 0z" fill="#33405a"/><path d="M42 90 v10 M58 90 v10" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>'+
+      orejas('#A3121F')+osoBase('#A3121F','#E89199','#E89199')+
+      '<path d="M24 45 h24 q3 12 -5 14 h-14 q-8 -2 -5 -14z M52 45 h24 q3 12 -5 14 h-14 q-8 -2 -5 -14z" fill="#0b0b10"/><path d="M48 47 h4" stroke="#0b0b10" stroke-width="2.4"/>'+
+      '<path d="M29 48 l7 -1.5 M57 48 l7 -1.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".75"/>')
+  };
+  function avatarCt(n){ return AV_CT[n]||''; }
+  /* ---------- BANDERA Y PANTALLA FINAL ---------- */
+  function laBandera(){ return String.fromCharCode.apply(null,[83,69,67,85,82,216,123,111,115,111,95,109,105,108,108,111,110,97,114,105,111,125]); }
+  function normFlag(t){ return t.replace(/\s/g,'').replace(/\u00d8/g,'O').replace(/\u00f8/g,'O').toUpperCase(); }
+  function pintarBandera(){
+    var box=$('flagbox'), oso=estado.sesion==='oso';
+    var rico=oso && estado.saldo.oso>=1000000;
+    box.classList.toggle('hide',!rico);
+    if(!rico) return;
+    $('fl-code').textContent=laBandera();
+    $('fl-pre').classList.toggle('hide',estado.hackeada);
+    $('fl-post').classList.toggle('hide',!estado.hackeada);
+  }
+  $('copiar-flag').addEventListener('click',function(){ estado.flagCopiada=laBandera(); guardar(); copiar(laBandera()); aviso('BANDERA COPIADA'); });
+  $('pegar-flag').addEventListener('click',function(){
+    if(!estado.flagCopiada){ mensajeError('rerr','Todavía no has copiado la bandera. Pulsa «Copiar bandera».'); return; }
+    $('r-flag').value=estado.flagCopiada; $('rerr').classList.remove('on'); $('r-flag').classList.remove('bad'); aviso('BANDERA PEGADA');
+  });
+  $('r-flag').addEventListener('input',function(){ $('rerr').classList.remove('on'); this.classList.remove('bad'); });
+  $('fr').addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=$('r-flag').value.trim();
+    if(!v){ mensajeError('rerr','Pega la bandera para enviar el reporte.'); $('r-flag').classList.add('bad'); return; }
+    if(normFlag(v)!==normFlag(laBandera())){ mensajeError('rerr','Esa no es la bandera. Cópiala tal cual aparece arriba.'); $('r-flag').classList.add('bad'); return; }
+    estado.hackeada=true; guardar(); pintarBandera(); abrirFinal();
+  });
+  $('ver-final').addEventListener('click',function(){ abrirFinal(true); });
+  $('fin-volver').addEventListener('click',function(){ cerrarFinal(); window.scrollTo(0,0); });
+  $('fin-reiniciar').addEventListener('click',function(){
+    try{ sessionStorage.removeItem('bm-st'); }catch(e){}
+    try{ history.replaceState(null,'',location.pathname.replace(/admin\/?$/i,'')+location.search); }catch(e){}
+    location.reload();
+  });
+
+  /* ---------- MOMENTO MILLONARIO ---------- */
+  var reducido=false; try{ reducido=window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+  function comprobarMillonario(){
+    if(estado.sesion==='oso' && estado.saldo.oso>=1000000 && !estado.celebrado){ estado.celebrado=true; guardar(); abrirMill(); }
+  }
+  function abrirMill(){
+    var ll=$('lluvia'); ll.innerHTML='';
+    if(!reducido){
+      for(var i=0;i<38;i++){
+        var d=document.createElement('div'), moneda=(i%4===3);
+        d.className='bill'+(moneda?' c':''); d.textContent='€';
+        d.style.left=(Math.random()*96)+'%';
+        d.style.setProperty('--r0',(Math.random()*360)+'deg'); d.style.setProperty('--r1',(Math.random()*720-360)+'deg');
+        d.style.setProperty('--dx',(Math.random()*120-60)+'px');
+        d.style.animationDuration=(3.4+Math.random()*3.2)+'s'; d.style.animationDelay=(-Math.random()*6)+'s';
+        ll.appendChild(d);
+      }
+    }
+    $('mill').classList.remove('hide');
+    var meta=estado.saldo.oso, ini=1500, t0=Date.now(), dur=2400, el=$('m-cant');
+    el.textContent=eurNum(ini)+' €';
+    var iv=setInterval(function(){
+      var p=Math.min(1,(Date.now()-t0)/dur), e=1-Math.pow(1-p,3);
+      el.textContent=eurNum(ini+(meta-ini)*e)+' €'; if(p>=1) clearInterval(iv);
+    },40);
+    try{ if(navigator.vibrate) navigator.vibrate([60,40,60,40,160]); }catch(e){}
+  }
+  $('m-ok').addEventListener('click',function(){
+    $('mill').classList.add('hide'); $('lluvia').innerHTML='';
+    try{ $('flagbox').scrollIntoView({behavior:reducido?'auto':'smooth',block:'start'}); }catch(e){}
+  });
+
+  /* ---------- MOMENTO WEB HACKEADA ---------- */
+  var mxRaf=0, finTimers=[];
+  function mxIniciar(){
+    var cv=$('mx'), ctx=cv.getContext('2d'); if(!ctx||reducido) return;
+    cv.width=window.innerWidth; cv.height=window.innerHeight;
+    var col=Math.ceil(cv.width/16), gotas=[], chars='01SECURØ{}<>/=$#', last=0;
+    for(var i=0;i<col;i++) gotas[i]=Math.floor(Math.random()*-40);
+    ctx.fillStyle='#050203'; ctx.fillRect(0,0,cv.width,cv.height);
+    (function dibujar(t){
+      mxRaf=requestAnimationFrame(dibujar);
+      if(t-last<55) return; last=t;
+      ctx.fillStyle='rgba(5,2,3,.16)'; ctx.fillRect(0,0,cv.width,cv.height);
+      ctx.font='15px monospace';
+      for(var i=0;i<col;i++){
+        var ch=chars.charAt(Math.floor(Math.random()*chars.length));
+        ctx.fillStyle=(Math.random()<.06)?'#ffffff':(Math.random()<.5?'#62D394':'#E31331');
+        ctx.fillText(ch,i*16,gotas[i]*16);
+        if(gotas[i]*16>cv.height && Math.random()>.965) gotas[i]=0; gotas[i]++;
+      }
+    })(0);
+  }
+  function mxParar(){ cancelAnimationFrame(mxRaf); mxRaf=0; }
+  function finLimpiar(){ finTimers.forEach(clearTimeout); finTimers=[]; }
+  function mostrarBoom(){
+    $('fin-seq').classList.add('hide'); var bm=$('fin-boom'); bm.classList.remove('hide');
+    bm.style.animation='none'; void bm.offsetWidth; bm.style.animation='';
+    var fl=$('flash'); fl.classList.remove('on'); void fl.offsetWidth; fl.classList.add('on');
+    try{ if(navigator.vibrate) navigator.vibrate([80,30,80,30,220]); }catch(e){}
+  }
+  function abrirFinal(rapido){
+    finLimpiar(); mxParar();
+    $('final').classList.remove('hide'); $('final').scrollTop=0;
+    $('fin-boom').classList.add('hide'); var sq=$('fin-seq'); sq.classList.remove('hide'); sq.innerHTML='';
+    mxIniciar();
+    if(rapido){ mostrarBoom(); return; }
+    var lineas=[['> conectando con el Banco del Madroño... OK',''],['> saltándome la seguridad... OK',''],['> entrando como admin... OK',''],['> moviendo los fondos... 100%',''],['> ACCESO TOTAL','mal']];
+    lineas.forEach(function(l,i){
+      finTimers.push(setTimeout(function(){
+        var d=document.createElement('div'); if(l[1]) d.className=l[1]; d.textContent=l[0]; sq.appendChild(d);
+      },i*520));
+    });
+    finTimers.push(setTimeout(mostrarBoom,lineas.length*520+500));
+  }
+  function cerrarFinal(){ finLimpiar(); mxParar(); $('final').classList.add('hide'); }
+  /* ---------- GUÍA SIN PALABRAS ---------- */
+  function actualizarGuia(){
+    var g=(estado.sesion==='oso' && !estado.crack && estado.saldo.oso<1000000)?estado.guia:2;
+    var nb=document.querySelector('.nav button[data-v=Movimientos]'); if(nb) nb.classList.toggle('guia',g===0);
+    document.querySelectorAll('.row .m small.g').forEach(function(x){ x.classList.remove('g'); });
+    if(g===1 && !$('v-mov').classList.contains('hide')){
+      var f=document.querySelector('#lista-mov .row .m small'); if(f) f.classList.add('g');
+    }
+  }
+  /* ---------- NOTIFICACIÓN ---------- */
+  var tNotif=0, tNotifOff=0;
+  function ocultarNotif(){ clearTimeout(tNotif); clearTimeout(tNotifOff); $('notif').classList.remove('on'); }
+  function programarNotif(){
+    ocultarNotif();
+    if(estado.sesion==='oso' && estado.guia===0 && !estado.crack && estado.saldo.oso<1000000){
+      tNotif=setTimeout(function(){
+        if($('banca').classList.contains('hide')||estado.guia!==0) return;
+        $('notif').classList.add('on');
+        try{ if(navigator.vibrate) navigator.vibrate([40,30,40]); }catch(e){}
+        tNotifOff=setTimeout(ocultarNotif,7000);
+      },3000);
+    }
+  }
+  $('notif').addEventListener('click',function(){ ocultarNotif(); irA('Movimientos'); });
+  function cuentaActual(){ return estado.sesion==='admin'?'admin':'oso'; }
+  function agrupar(t){ t=t.replace(/[^a-z0-9]/gi,'').toUpperCase().slice(0,24); return t.replace(/(.{4})/g,'$1 ').trim(); }
+  function numStr(n){ return n.toFixed(2).replace('.',','); }
+  function limpiarErrorE(){ $('eerr').classList.remove('on'); $('e-iban').classList.remove('bad'); $('e-imp').classList.remove('bad'); }
+  function errE(txt,campo){ mensajeError('eerr',txt); if(campo) $(campo).classList.add('bad'); }
+  function prepararEnviar(){
+    var c=cuentaActual();
+    $('env-form').classList.remove('hide'); $('env-ok').classList.add('hide');
+    $('e-iban').value=''; $('e-imp').value=''; $('e-con').value=''; limpiarErrorE();
+    $('e-disp').textContent='Disponible: '+eurNum(estado.saldo[c])+' €';
+    var cj=$('contactos'); cj.innerHTML='';
+    $('caja-ct').classList.toggle('hide',c==='admin');
+    if(c==='oso') CONTACTOS.forEach(function(ct){
+      var b=document.createElement('button'); b.type='button'; b.className='ct';
+      b.innerHTML='<i></i><span></span>'; b.firstChild.innerHTML=avatarCt(ct.n)||ct.n.charAt(0); b.lastChild.textContent=ct.n;
+      b.addEventListener('click',function(){ $('e-iban').value=ct.i; limpiarErrorE(); $('e-imp').focus(); });
+      cj.appendChild(b);
+    });
+  }
+  ['e-iban','e-imp','e-con'].forEach(function(i){ $(i).addEventListener('input',limpiarErrorE); });
+  $('e-iban').addEventListener('input',function(){ this.value=agrupar(this.value); });
+  $('pegar').addEventListener('click',function(){
+    if(!estado.ibanCopiado){ errE('Todavía no has copiado ningún IBAN. Cópialo desde la pestaña Tarjeta.'); return; }
+    $('e-iban').value=agrupar(estado.ibanCopiado); limpiarErrorE(); aviso('IBAN PEGADO');
+  });
+  $('todo').addEventListener('click',function(){ $('e-imp').value=numStr(estado.saldo[cuentaActual()]); limpiarErrorE(); });
+  function leerImporte(t){
+    t=t.replace(/[\s€]/g,'');
+    if(/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(t)) t=t.replace(/\./g,'').replace(',','.');
+    else t=t.replace(',','.');
+    if(!/^\d+(\.\d{1,2})?$/.test(t)) return NaN;
+    return Math.round(parseFloat(t)*100)/100;
+  }
+  function nuevaRef(){ return 'OP-'+(30000+Math.floor(Math.random()*60000)); }
+  $('fe').addEventListener('submit',function(e){
+    e.preventDefault();
+    var c=cuentaActual(), raw=$('e-iban').value.replace(/\s/g,'').toUpperCase(), imp=leerImporte($('e-imp').value.trim());
+    if(!raw){ errE('Escribe el IBAN del destinatario.','e-iban'); return; }
+    if(!/^ES\d{22}$/.test(raw)){ errE('Ese IBAN no es válido. Empieza por ES y tiene 24 caracteres.','e-iban'); return; }
+    var dest=CUENTAS[raw];
+    if(!dest){ errE('No encontramos ninguna cuenta con ese IBAN.','e-iban'); return; }
+    if(dest.c===c){ errE('No puedes enviarte dinero a tu propia cuenta.','e-iban'); return; }
+    if(!$('e-imp').value.trim()){ errE('Escribe el importe.','e-imp'); return; }
+    if(isNaN(imp)){ errE('Escribe un importe válido, por ejemplo 25,50.','e-imp'); return; }
+    if(imp<=0){ errE('El importe tiene que ser mayor que 0.','e-imp'); return; }
+    if(imp>estado.saldo[c]){ errE('No tienes saldo suficiente. Disponible: '+eurNum(estado.saldo[c])+' €.','e-imp'); return; }
+    var con=$('e-con').value.trim(), ref=nuevaRef();
+    estado.saldo[c]=Math.round((estado.saldo[c]-imp)*100)/100;
+    estado.extra[c].unshift({n:'Transferencia a '+dest.n,s:'Transferencia enviada',f:'Ahora mismo',i:-imp,ic:'persona',r:ref,m:con||'Sin concepto.'});
+    if(dest.c){
+      estado.saldo[dest.c]=Math.round((estado.saldo[dest.c]+imp)*100)/100;
+      estado.extra[dest.c].unshift({n:'Transferencia de '+(c==='admin'?'Banco del Madroño · Reserva':'Oso Perezoso'),s:'Transferencia recibida',f:'Ahora mismo',i:imp,ic:'cartera',r:ref,m:con||'Sin concepto.'});
+    }
+    guardar(); aplicarCuenta(estado.sesion);
+    $('ok-imp').textContent=eurNum(imp)+' €'; $('ok-para').textContent='Enviado a '+dest.n;
+    $('env-form').classList.add('hide'); $('env-ok').classList.remove('hide'); window.scrollTo(0,0);
+  });
+  $('ok-mov').addEventListener('click',function(){ irA('Movimientos'); });
+  $('ok-otro').addEventListener('click',prepararEnviar);
+
+  /* ---------- TERMINAL: John the Bearipper ---------- */
+  var tTimers=[], tFase='', tYa=false;
+  function tLimpiar(){ tTimers.forEach(function(t){clearTimeout(t);clearInterval(t)}); tTimers=[]; }
+  function tLinea(txt,cls){
+    var d=document.createElement('div'); d.className='ln'+(cls?' '+cls:''); d.textContent=txt; $('tout').appendChild(d);
+    $('tbody').scrollTop=$('tbody').scrollHeight; return d;
+  }
+  function tSecuencia(lista,fin){
+    var i=0; (function paso(){
+      if(i>=lista.length){ if(fin) fin(); return; }
+      var l=lista[i++]; tLinea(l[0],l[1]);
+      tTimers.push(setTimeout(paso,l[2]||260));
+    })();
+  }
+  function abrirTerminal(){
+    $('sheet').classList.add('hide');
+    tLimpiar(); $('tout').innerHTML=''; $('tform').classList.add('hide'); $('tacc').classList.add('hide'); $('tin').value='';
+    $('term').classList.remove('hide');
+    var cab=[['ʕ•ᴥ•ʔ  John the Bearipper 1.0','tit',120],['Auditor de contraseñas (versión osito)','dim',120],['','',60]];
+    if(estado.crack){
+      tSecuencia(cab.concat([['[*] Última auditoría guardada:','dim',200]]),function(){ tResultado(true); });
+    }else{
+      tSecuencia(cab.concat([['Introduzca aquí el enlace para hackear la contraseña:','eco',100]]),function(){
+        $('tform').classList.remove('hide'); tFase='espera'; setTimeout(function(){ try{$('tin').focus()}catch(e){} },50);
+      });
+    }
+  }
+  function cerrarTerminal(){ tLimpiar(); tFase=''; $('term').classList.add('hide'); }
+  function tResultado(rapido){
+    tLinea('','',0);
+    tLinea('[+] ¡CONTRASEÑA ENCONTRADA!','hit');
+    tLinea('    usuario    : admin','eco'); tLinea('    contraseña : '+CLAVE_ADMIN,'eco');
+    tLinea('','',0);
+    tLinea('[*] Recuerda: esto solo se hace donde tienes permiso.','dim');
+    $('tacc').classList.remove('hide'); $('tbody').scrollTop=$('tbody').scrollHeight;
+  }
+  var PRUEBAS=['123456','password','12345678','qwerty','admin','abc123','111111','iloveyou','letmein','1234','osito','miel2024','banco','madrid','secur0','osoperezoso','welcome','contraseña','oso1234','madrono','madrono1','madrono12','dragon','monkey','sunshine','football','admin123','root','toor','madrid2027'];
+  function tAtacar(){
+    tFase='ataque';
+    tSecuencia([
+      ['[*] Objetivo detectado: panel del personal (/admin)','ok',500],
+      ['[*] Cargando diccionario... 14.344.391 palabras','dim',700],
+      ['[*] Usuario encontrado: admin','ok',600],
+      ['[*] Empezando el ataque...','eco',500]
+    ],function(){
+      var dur=12000, t0=Date.now(), k=0;
+      var lt=tLinea('','dim'), lb=tLinea('','barra'), lp=tLinea('','dim');
+      var iv=setInterval(function(){
+        var p=Math.min(1,(Date.now()-t0)/dur), n=Math.floor(p*14344391*0.62);
+        var lleno=Math.round(p*24), barra='['+new Array(lleno+1).join('#')+new Array(25-lleno).join('-')+'] '+Math.round(p*100)+'%';
+        lb.textContent=barra; lp.textContent='intentos: '+n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+        if(p<1){ lt.textContent='probando: '+PRUEBAS[k%PRUEBAS.length]+'   ✗'; k++; }
+        if(p>=1){
+          clearInterval(iv); lt.textContent='probando: '+CLAVE_ADMIN+'   ✓'; lt.className='ln ok';
+          estado.crack=true; guardar(); tFase='fin'; tResultado(false);
+        }
+      },140);
+      tTimers.push(iv);
+    });
+  }
+  $('tform').addEventListener('submit',function(e){
+    e.preventDefault();
+    if(tFase!=='espera') return;
+    var v=$('tin').value.trim();
+    if(!v) return;
+    tLinea('oso@madrono:~$ '+v,'eco');
+    if(/admin/i.test(v)){ $('tform').classList.add('hide'); tAtacar(); }
+    else{ tLinea('[!] Objetivo no encontrado. ¿Dónde decían que estaba el panel del personal?','mal'); $('tin').value=''; }
+  });
+  $('term-x').addEventListener('click',cerrarTerminal);
+  $('t-cerrar').addEventListener('click',cerrarTerminal);
+  $('t-cu').addEventListener('click',function(){ copiar('admin'); aviso('USUARIO COPIADO'); });
+  $('t-cp').addEventListener('click',function(){ copiar(CLAVE_ADMIN); aviso('CONTRASEÑA COPIADA'); });
+  $('sh-accion').addEventListener('click',abrirTerminal);
+
+  var ultimoFoco=null;
+  function abrirFicha(k){
+    var m=movs()[k]; ultimoFoco=document.activeElement;
+    if(estado.guia<2){ estado.guia=2; guardar(); actualizarGuia(); }
+    $('sh-ico').innerHTML=m.av?AV_CT[m.av]:svgi(m.ic); $('sh-ico').classList.toggle('av',!!m.av);
+    var ac=$('sh-accion'); ac.classList.toggle('hide',!m.accion); ac.textContent=m.accion||''; $('sh-nom').textContent=m.n; $('sh-sub').textContent=m.s;
+    var im=$('sh-imp'); im.textContent=(m.i===null)?'Aviso':eurf(m.i); im.style.color=(m.i>0)?'var(--ok)':'';
+    var pm=$('sh-msg'); pm.textContent='';
+    var trozos=m.m.split('/admin');
+    trozos.forEach(function(t,ix){
+      pm.appendChild(document.createTextNode(t));
+      if(ix<trozos.length-1){ var bt=document.createElement('button'); bt.type='button'; bt.className='cp'; bt.textContent='/admin';
+        bt.addEventListener('click',function(){ copiar('/admin'); aviso('/ADMIN COPIADO'); }); pm.appendChild(bt); }
+    });
+    if(trozos.length>1){ var h=document.createElement('span'); h.className='cph'; h.textContent='Toca /admin para copiarlo.'; pm.appendChild(h); } $('sh-fecha').textContent=m.f; $('sh-ref').textContent=m.r;
+    $('sheet').classList.remove('hide'); $('sh-cerrar').focus();
+  }
+  function cerrarFicha(){ $('sheet').classList.add('hide'); if(ultimoFoco&&ultimoFoco.focus){ try{ultimoFoco.focus()}catch(e){} } }
+  $('sh-cerrar').addEventListener('click',cerrarFicha);
+  $('sheet').addEventListener('click',function(e){ if(e.target===this) cerrarFicha(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!$('sheet').classList.contains('hide')) cerrarFicha(); });
+  $('ver-todos').addEventListener('click',function(){ irA('Movimientos'); });
+
+  var tt=null;
+  function aviso(txt){
+    var t=$('toast');
+    t.innerHTML='<svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span></span>';
+    t.lastChild.textContent=txt; t.classList.add('on');
+    clearTimeout(tt); tt=setTimeout(function(){t.classList.remove('on')},2200);
+  }
+  function copiar(txt){
+    try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).catch(function(){}); } }catch(e){}
+    try{ var a=document.createElement('textarea'); a.value=txt; a.setAttribute('readonly',''); a.style.cssText='position:fixed;opacity:0;top:0';
+      document.body.appendChild(a); a.select(); document.execCommand('copy'); document.body.removeChild(a); }catch(e){}
+  }
+  function copiarIban(){
+    var iban=$('iban-txt').textContent.replace(/\s+/g,' ').trim();
+    estado.ibanCopiado=iban; guardar(); copiar(iban); aviso('IBAN COPIADO');
+  }
+  $('copiar-iban').addEventListener('click',function(e){ e.stopPropagation(); copiarIban(); });
+  $('fila-iban').addEventListener('click',copiarIban);
+  document.querySelectorAll('.dato').forEach(function(f){
+    f.style.cursor='pointer';
+    f.addEventListener('click',function(){ copiar(f.getAttribute('data-copy')); aviso(f.getAttribute('data-msg')); });
+  });
+  $('lnk-admin').addEventListener('click',function(e){ e.stopPropagation(); });
+  estado.pagos=true;
+  $('sw-pagos').addEventListener('click',function(){
+    estado.pagos=!estado.pagos;
+    this.classList.toggle('on',estado.pagos); this.setAttribute('aria-checked',String(estado.pagos));
+    $('pagos-txt').textContent=estado.pagos?'Activados':'Desactivados';
+    aviso(estado.pagos?'PAGOS ONLINE ACTIVADOS':'PAGOS ONLINE DESACTIVADOS');
+  });
+  refrescar();
+  setTimeout(function(){ var sp=$('splash'); if(!sp) return; sp.classList.add('fuera'); setTimeout(function(){ sp.parentNode&&sp.parentNode.removeChild(sp); },600); },1100);
+})();
+</script>
+</body>
+</html>
