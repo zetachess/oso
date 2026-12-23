@@ -261,26 +261,46 @@ body.adm::before{background:radial-gradient(120% 55% at 80% -10%,rgba(232,145,15
 .sh-ico.av{padding:0;overflow:hidden;border-radius:50%;background:none}
 .sh-ico.av svg{width:100%;height:100%}
 #sh-accion{margin:0 0 14px}
-.term{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;background:#050806;color:#cfe9d6;font-family:ui-monospace,"IBM Plex Mono",Menlo,Consolas,monospace}
-.term .tbar{flex:none;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:#0d1410;border-bottom:1px solid #1d2b22}
+.term{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;background:radial-gradient(120% 70% at 50% 0%,#1d070b 0%,#0a0507 55%,#060304 100%);color:#f0d9dc;font-family:ui-monospace,"IBM Plex Mono",Menlo,Consolas,monospace;overflow:hidden}
+.term::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px)}
+.term .tbg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.term .tbg pre{position:absolute;margin:0;line-height:1.05;white-space:pre}
+.term .tbar{position:relative;z-index:2;flex:none;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:rgba(20,6,9,.92);border-bottom:1px solid #4a1118}
 .term .dots{display:flex;gap:6px}
 .term .dots i{width:10px;height:10px;border-radius:50%;background:#E31331}
 .term .dots i:nth-child(2){background:#E8B65A}.term .dots i:nth-child(3){background:#62D394}
-.term .tbar b{flex:1;font-size:12.5px;font-weight:600;color:#8fb59d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.term .tx{flex:none;height:34px;padding:0 12px;border-radius:9px;border:1px solid #2a3c30;background:#101a14;color:#cfe9d6;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
-.term .tbody{flex:1;overflow-y:auto;padding:16px 16px 28px;font-size:13.5px;line-height:1.5}
-.term .ln{white-space:pre-wrap;word-break:break-word;min-height:1.5em}
-.term .ln.ok{color:#62D394}.term .ln.mal{color:#FF7A8A}.term .ln.dim{color:#6f8d7a}.term .ln.eco{color:#fff}.term .ln.tit{color:#E89199;font-weight:700}
-.term .ln.hit{color:#62D394;font-weight:800;font-size:15px}
+.term .tbar b{flex:1;font-size:12.5px;font-weight:600;color:#E89199;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.term .tx{flex:none;height:34px;padding:0 12px;border-radius:9px;border:1px solid #5a1a22;background:#1a0a0d;color:#f0d9dc;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.term .tbody{position:relative;z-index:2;flex:1;overflow-y:auto;padding:14px 14px 28px;font-size:13px;line-height:1.45}
+.term .ln{white-space:pre-wrap;word-break:break-word;min-height:1.45em;text-shadow:0 0 8px rgba(227,19,49,.25)}
+.term .ln.ban{white-space:pre;font-size:11.5px;line-height:1.05;min-height:0;color:#E31331;text-shadow:0 0 10px rgba(227,19,49,.7)}
+.term .ln.ban.b2{color:#E89199;text-shadow:0 0 10px rgba(232,145,153,.6)}
+.term .ln.ok{color:#62D394}.term .ln.mal{color:#FF7A8A}.term .ln.dim{color:#9a7479}.term .ln.eco{color:#fff}.term .ln.tit{color:#E89199;font-weight:700}
+.term .ln.hit{color:#62D394;font-weight:800;font-size:15px;text-shadow:0 0 12px rgba(98,211,148,.7)}
 .term .tin{display:flex;flex-direction:column;gap:8px;margin-top:10px}
-.term .tin .pr{color:#62D394}
 .term .tin .fila{display:flex;gap:8px}
-.term .tin input{flex:1;height:46px;border-radius:10px;border:1px solid #2a3c30;background:#0a110d;color:#fff;font-family:inherit;font-size:16px;padding:0 12px}
-.term .tin input:focus{border-color:#62D394}
-.term .tin button,.term .tacc button{height:46px;padding:0 16px;border-radius:10px;border:1px solid #62D394;background:rgba(98,211,148,.14);color:#62D394;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.term .tin input{flex:1;height:46px;border-radius:10px;border:1px solid #5a1a22;background:rgba(10,4,6,.85);color:#fff;font-family:inherit;font-size:16px;padding:0 12px}
+.term .tin input:focus{border-color:#E31331;outline:none;box-shadow:0 0 0 3px rgba(227,19,49,.25)}
+.term .tin button,.term .tacc button{height:46px;padding:0 16px;border-radius:10px;border:1px solid #E31331;background:rgba(227,19,49,.16);color:#ff6b7d;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer}
 .term .tacc{display:flex;flex-direction:column;gap:10px;margin-top:16px}
-.term .tacc button.s{border-color:#2a3c30;background:#101a14;color:#cfe9d6}
-.term .barra{color:#E8B65A}
+.term .tacc button.s{border-color:#5a1a22;background:#1a0a0d;color:#f0d9dc}
+.term .barra{color:#E31331}
+.term .hud{margin:8px 0 6px;font-size:10.5px;line-height:1.3}
+.term .hud canvas{display:block;width:100%;border-radius:4px}
+.term .hud .hh{margin:8px 0 4px;padding:2px 0 3px;border-top:1px solid #E31331;border-bottom:1px solid #4a1118;color:#E89199;font-weight:800;letter-spacing:.08em;font-size:10.5px}
+.term .hud .hh::before{content:"\258C ";color:#E31331}
+.term .hud pre{margin:0;font:inherit;white-space:pre;overflow:hidden}
+.term .hud #t-rock{height:calc(1.3em*9);color:#c9a3a8}
+.term .hud #t-rock .y{color:#ff6b7d;font-weight:800}
+.term .hud .cc{display:grid;grid-template-columns:1fr 1.1fr;gap:6px}.term .hud #t-ev{font-size:10px}
+.term .hud #t-bars{color:#E89199}
+.term .hud #t-bars b{color:#E31331;font-weight:700}
+.term .hud #t-ev{color:#9a7479;height:calc(1.3em*7);overflow:hidden}
+.term .hud #t-ev .w{color:#E8B65A}.term .hud #t-ev .i{color:#E89199}.term .hud #t-ev .d{color:#7a5a5f}
+.term .hud #t-hash{color:#E31331;word-break:break-all;margin-top:4px;opacity:.9}
+.term.tfl{animation:tflash .5s ease-out}
+@keyframes tflash{0%{background:#E31331}100%{}}
+@media (prefers-reduced-motion:reduce){.term.tfl{animation:none}}
 .mill{position:fixed;inset:0;z-index:65;overflow:hidden;display:flex;align-items:center;justify-content:center;
   background:radial-gradient(circle at 50% 38%,#E31331 0%,#7a1118 42%,#0a0405 100%)}
 .mill .rayos{position:absolute;left:50%;top:38%;width:230vmax;height:230vmax;margin:-115vmax 0 0 -115vmax;opacity:.22;pointer-events:none;
@@ -557,6 +577,46 @@ body.adm::before{background:radial-gradient(120% 55% at 80% -10%,rgba(232,145,15
 </main>
 
 <section id="term" class="term hide" role="dialog" aria-modal="true" aria-label="Terminal de John the Bearipper">
+  <div class="tbg" aria-hidden="true"><pre style="left:2%;top:6%;color:#E31331;font-size:10px;opacity:0.51">░█▀▄░█▀█░█▀█░▀█▀
+░█▀▄░█░█░█░█░░█░
+░▀░▀░▀▀▀░▀▀▀░░▀░</pre><pre style="left:60%;top:3%;color:#E89199;font-size:10px;opacity:0.51">   _.-&quot;&quot;&quot;&quot;&quot;-._
+  .&#x27;  _     _  &#x27;.
+ /   (_)   (_)   \
+|        ^        |
+ \   \_______/   /
+  &#x27;.  |_|_|_|  .&#x27;
+    &#x27;-._____.-&#x27;</pre><pre style="left:2%;top:30%;color:#991B1C;font-size:10px;opacity:0.59">a5 4d ca 18 25 30 bb 1d 6d 13 2c de
+d6 23 7b 2e d9 1e 3f 72 1f cb 19 71
+17 44 94 d6 49 3c 9d 5c 34 60 be 31
+20 1e 69 fe da a0 ee e8 b9 99 7f 5c
+7c 29 99 fd af e5 93 25 3c d6 54 af
+4d fa d7 14 27 a0 ae b3 fe e9 23 2f
+8a f2 21 1f 9e e4 91 c5 b1 0b ec b5
+56 3b fc 1e 6f 93 42 7e cb c8 fe 29
+55 e5 cd 8e 46 dc 8e d4 b7 c2 76 4d</pre><pre style="left:8%;top:48%;color:#E31331;font-size:10px;opacity:0.48">+--------------------------+
+| WARNING  WARNING  WARNING |
+| ACCESO NO AUTORIZADO      |
+| TODO QUEDA REGISTRADO     |
++--------------------------+</pre><pre style="left:58%;top:28%;color:#E89199;font-size:10px;opacity:0.44">   .--.      .--.
+  / .. \____/ .. \
+  \ \/        \/ /
+   &#x27;.   (oo)   .&#x27;
+     &#x27;. \__/ .&#x27;
+      /|_||_|\</pre><pre style="left:4%;top:64%;color:#991B1C;font-size:10px;opacity:0.59">░▄▀▄░█░█░█▀▄░█▀▀░█▀█░█▀▄
+░█/█░▄▀▄░█░█░█▀▀░█▀█░█░█
+░░▀░░▀░▀░▀▀░░▀▀▀░▀░▀░▀▀░</pre><pre style="left:40%;top:52%;color:#E31331;font-size:9px;opacity:0.37">0000001011001110011111011000010010000010001011
+1100111110001110001001011010100010011001110111
+1000010101011001010110111000000101100000010001
+0101110011100010000010011000010010011011101010
+1011100100100101010011000111101101011101110000
+0110010111011010010100100010101110000010001101
+1011010000101011110010011000011000110101001101</pre><pre style="left:30%;top:80%;color:#E89199;font-size:10px;opacity:0.37">░█▀█░█░█░█▀█░█▀▀░█▀▄
+░█▀▀░█▄█░█░█░█▀▀░█░█
+░▀░░░▀░▀░▀░▀░▀▀▀░▀▀░</pre><pre style="left:62%;top:68%;color:#E31331;font-size:10px;opacity:0.44">░█░█░█▀█░█▀▀░█░█
+░█▀█░█▀█░▀▀█░█▀█
+░▀░▀░▀░▀░▀▀▀░▀░▀</pre><pre style="left:5%;top:88%;color:#991B1C;font-size:10px;opacity:0.51">░░░█░█▀█░█▀▄░█▄█░▀█▀░█▀█
+░▄▀░░█▀█░█░█░█░█░░█░░█░█
+░▀░░░▀░▀░▀▀░░▀░▀░▀▀▀░▀░▀</pre></div>
   <div class="tbar"><span class="dots"><i></i><i></i><i></i></span><b>john-the-bearipper — terminal</b><button class="tx" id="term-x" type="button">Cerrar</button></div>
   <div class="tbody" id="tbody">
     <div id="tout"></div>
@@ -1028,11 +1088,14 @@ body.adm::before{background:radial-gradient(120% 55% at 80% -10%,rgba(232,145,15
       tTimers.push(setTimeout(paso,l[2]||260));
     })();
   }
+  var BANNER=["░▀▀█░█▀█░█░█░█▀█░░░▀█▀░█░█░█▀▀", "░░░█░█░█░█▀█░█░█░░░░█░░█▀█░█▀▀", "░▀▀░░▀▀▀░▀░▀░▀░▀░░░░▀░░▀░▀░▀▀▀", "░█▀▄░█▀▀░█▀█░█▀▄░▀█▀░█▀█░█▀█░█▀▀░█▀▄", "░█▀▄░█▀▀░█▀█░█▀▄░░█░░█▀▀░█▀▀░█▀▀░█▀▄", "░▀▀░░▀▀▀░▀░▀░▀░▀░▀▀▀░▀░░░▀░░░▀▀▀░▀░▀"];
+  function tBanner(){ BANNER.forEach(function(l,i){ tLinea(l,'ban'+(i>=3?' b2':'')); }); tLinea('','',0); }
   function abrirTerminal(){
     $('sheet').classList.add('hide');
     tLimpiar(); $('tout').innerHTML=''; $('tform').classList.add('hide'); $('tacc').classList.add('hide'); $('tin').value='';
     $('term').classList.remove('hide');
-    var cab=[['ʕ•ᴥ•ʔ  John the Bearipper 1.0','tit',120],['Auditor de contraseñas (versión osito)','dim',120],['','',60]];
+    tBanner();
+    var cab=[['ʕ•ᴥ•ʔ  v1.0 · SECURØ','tit',160],['Auditor de contraseñas (versión osito)','dim',140],['[*] Diccionario: rockyou.txt (14.344.391 palabras)','dim',160],['','',60]];
     if(estado.crack){
       tSecuencia(cab.concat([['[*] Última auditoría guardada:','dim',200]]),function(){ tResultado(true); });
     }else{
@@ -1050,27 +1113,87 @@ body.adm::before{background:radial-gradient(120% 55% at 80% -10%,rgba(232,145,15
     tLinea('[*] Recuerda: esto solo se hace donde tienes permiso.','dim');
     $('tacc').classList.remove('hide'); $('tbody').scrollTop=$('tbody').scrollHeight;
   }
-  var PRUEBAS=['123456','password','12345678','qwerty','admin','abc123','111111','iloveyou','letmein','1234','osito','miel2024','banco','madrid','secur0','osoperezoso','welcome','contraseña','oso1234','madrono','madrono1','madrono12','dragon','monkey','sunshine','football','admin123','root','toor','madrid2027'];
+  var ROCK=["123456", "12345", "123456789", "password", "iloveyou", "princess", "1234567", "rockyou", "12345678", "abc123", "nicole", "daniel", "babygirl", "monkey", "lovely", "jessica", "654321", "michael", "ashley", "qwerty", "111111", "iloveu", "000000", "michelle", "tigger", "sunshine", "chocolate", "password1", "soccer", "anthony", "friends", "butterfly", "purple", "angel", "jordan", "liverpool", "justin", "loveme", "fuckyou", "123123", "football", "secret", "andrea", "carlos", "jennifer", "joshua", "bubbles", "1234567890", "superman", "hannah", "amanda", "loveyou", "pretty", "basketball", "andrew", "angels", "tweety", "flower", "playboy", "hello", "elizabeth", "hottie", "tinkerbell", "charlie", "samantha", "barbie", "chelsea", "lovers", "teamo", "jasmine", "brandon", "666666", "shadow", "melissa", "eminem", "matthew", "robert", "danielle", "forever", "family", "jonathan", "987654321", "computer", "whatever", "dragon", "vanessa", "cookie", "naruto", "summer", "sweety", "spongebob", "joseph", "junior", "taylor", "softball", "mickey", "yellow", "daisy", "lauren", "zxcvbnm", "hunter", "peanut", "maggie", "ginger", "dolphin", "password123", "baseball", "cheese", "rainbow", "blink182", "mustang", "ricardo", "pokemon", "patricia", "startrek", "orange", "london", "112233", "sebastian", "tequiero", "hockey", "november", "myspace", "snoopy", "rangers", "booboo", "bailey", "iloveyou2", "starwars", "nirvana", "jackson", "cutiepie", "asdfgh", "696969", "batman", "badboy", "marina", "carolina", "sophie", "123abc", "fernando", "blessed", "qazwsx", "diamond", "alejandro", "iloveyou1", "xxxxxx", "trustno1", "admin", "letmein", "welcome", "osito", "miel2024", "madrono", "oso1234", "secur0", "osoperezoso", "bearhug", "miel123", "madrid2027", "bancodelmadrono", "ositopeluche"];
+  var EVENTOS=[['i','INFO  diccionario cargado'],['d','DEBUG cache flush complete'],['w','WARN  /admin va lento'],['i','INFO  hash bcrypt detectado'],['d','DEBUG sal: 0x4d41'],['i','INFO  mutaciones l33t'],['w','WARN  firewall: ignorado'],['d','DEBUG heartbeat ok'],['i','INFO  3 botes de miel'],['w','WARN  latency spike NODE-07'],['i','INFO  rotando proxies'],['d','DEBUG GPU 5% (osito)'],['i','INFO  /admin CONECTADO'],['w','WARN  alguien dijo 123456']];
+  function rnd(n){ return Math.floor(Math.random()*n); }
+  function hex(n){ var r='',c='0123456789abcdef'; for(var i=0;i<n;i++) r+=c[rnd(16)]; return r; }
+  function pad(t,n){ t=String(t); while(t.length<n) t+=' '; return t; }
+  function barraTxt(p){ var n=Math.max(0,Math.min(10,Math.round(p/10))); return new Array(n+1).join('\u2588')+new Array(11-n).join('\u2591'); }
+  function crearHUD(){
+    var h=document.createElement('div'); h.className='hud';
+    h.innerHTML='<canvas id="t-bin" height="52"></canvas>'
+      +'<div class="hh">ROCKYOU.TXT · ATAQUE DE DICCIONARIO</div><pre id="t-rock"></pre><pre id="t-hash"></pre>'
+      +'<div class="hh">COMMAND CENTER</div><div class="cc"><pre id="t-bars"></pre><pre id="t-ev"></pre></div>'
+      +'<div class="hh">RADAR · OSOS EN LA RED</div><canvas id="t-rad" height="150"></canvas>';
+    $('tout').appendChild(h);
+    var cb=$('t-bin'), cr=$('t-rad'), dpr=Math.min(2,window.devicePixelRatio||1);
+    function ajusta(c,alto){ var w=c.clientWidth||340; c.width=Math.round(w*dpr); c.height=Math.round(alto*dpr); c.getContext('2d').setTransform(dpr,0,0,dpr,0,0); return w; }
+    return {h:h,cb:cb,cr:cr,wb:ajusta(cb,52),wr:ajusta(cr,150)};
+  }
   function tAtacar(){
     tFase='ataque';
     tSecuencia([
-      ['[*] Objetivo detectado: panel del personal (/admin)','ok',500],
-      ['[*] Cargando diccionario... 14.344.391 palabras','dim',700],
-      ['[*] Usuario encontrado: admin','ok',600],
-      ['[*] Empezando el ataque...','eco',500]
+      ['[*] Objetivo detectado: panel del personal (/admin)','ok',450],
+      ['[*] Cargando rockyou.txt... 14.344.391 palabras','dim',600],
+      ['[*] Usuario encontrado: admin','ok',500],
+      ['[*] Hash: bcrypt $2b$12$ · empezando el ataque...','eco',500]
     ],function(){
-      var dur=12000, t0=Date.now(), k=0;
-      var lt=tLinea('','dim'), lb=tLinea('','barra'), lp=tLinea('','dim');
+      var H=crearHUD(), ctxB=H.cb.getContext('2d'), ctxR=H.cr.getContext('2d');
+      var lp=tLinea('','barra'), lq=tLinea('','dim'), li=tLinea('','dim');
+      var dur=12000, t0=Date.now(), k=rnd(ROCK.length), rock=[], ev=[], bits=[], ang=0, blips=[], cols=Math.floor(H.wb/8);
+      for(var q=0;q<cols;q++) bits.push([Math.random()<.5?'0':'1',Math.random()<.5?'0':'1',Math.random()<.5?'0':'1']);
+      for(var z=0;z<6;z++) blips.push({a:Math.random()*6.28,r:.2+Math.random()*.75,h:Math.random()<.35,v:0});
+      var ultimo=0, fin=false, ultEv=null;
+      function pintaBin(){
+        ctxB.fillStyle='#0a0507'; ctxB.fillRect(0,0,H.wb,52);
+        bits.shift(); var col=[]; for(var r=0;r<3;r++){ var x=Math.random(); col.push(x<.5?'0':x<.9?'1':null); } bits.push(col);
+        ctxB.font='bold 12px ui-monospace,Menlo,monospace'; ctxB.textBaseline='top';
+        for(var i=0;i<bits.length;i++){ var cc=bits[i]; if(!cc) continue;
+          for(var r2=0;r2<3;r2++){ var ch=cc[r2]; var x0=i*8, y0=r2*16+2;
+            if(ch===null){ ctxB.fillStyle=Math.random()<.5?'#E31331':'#E89199'; ctxB.fillRect(x0,y0,7,13); }
+            else{ ctxB.fillStyle=(Math.random()<.12)?'#fff':(Math.random()<.5?'#E31331':'#991B1C'); ctxB.fillText(ch,x0,y0); }
+          } }
+      }
+      function pintaRad(){
+        var w=H.wr,hh=150,cx=w/2,cy=hh/2,R=hh/2-8;
+        ctxR.fillStyle='#0a0507'; ctxR.fillRect(0,0,w,hh);
+        ctxR.strokeStyle='#4a1118'; ctxR.lineWidth=1;
+        for(var rr=1;rr<=3;rr++){ ctxR.beginPath(); ctxR.arc(cx,cy,R*rr/3,0,6.283); ctxR.stroke(); }
+        ctxR.beginPath(); ctxR.moveTo(cx-R,cy); ctxR.lineTo(cx+R,cy); ctxR.moveTo(cx,cy-R); ctxR.lineTo(cx,cy+R); ctxR.stroke();
+        ang+=0.09;
+        for(var s=0;s<26;s++){ var a=ang-s*0.035; ctxR.strokeStyle='rgba(227,19,49,'+(0.6*(1-s/26)).toFixed(3)+')'; ctxR.lineWidth=2;
+          ctxR.beginPath(); ctxR.moveTo(cx,cy); ctxR.lineTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R); ctxR.stroke(); }
+        blips.forEach(function(b){ var d=Math.abs(((ang-b.a)%6.283+6.283)%6.283); if(d<.12) b.v=1; b.v=Math.max(0,b.v-.03);
+          if(b.v>0){ ctxR.fillStyle=(b.h?'rgba(255,255,255,':'rgba(232,145,153,')+b.v.toFixed(2)+')'; ctxR.beginPath(); ctxR.arc(cx+Math.cos(b.a)*R*b.r,cy+Math.sin(b.a)*R*b.r,3.2,0,6.283); ctxR.fill(); } });
+        ctxR.fillStyle='#E89199'; ctxR.font='10px ui-monospace,Menlo,monospace'; ctxR.fillText('contactos '+blips.filter(function(b){return b.v>.2}).length+'   osos-hostiles 3',8,hh-8);
+      }
       var iv=setInterval(function(){
         var p=Math.min(1,(Date.now()-t0)/dur), n=Math.floor(p*14344391*0.62);
-        var lleno=Math.round(p*24), barra='['+new Array(lleno+1).join('#')+new Array(25-lleno).join('-')+'] '+Math.round(p*100)+'%';
-        lb.textContent=barra; lp.textContent='intentos: '+n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');
-        if(p<1){ lt.textContent='probando: '+PRUEBAS[k%PRUEBAS.length]+'   ✗'; k++; }
-        if(p>=1){
-          clearInterval(iv); lt.textContent='probando: '+CLAVE_ADMIN+'   ✓'; lt.className='ln ok';
-          estado.crack=true; guardar(); tFase='fin'; tResultado(false);
+        /* rockyou: 2 por tick */
+        for(var j=0;j<2;j++){ var w=ROCK[k%ROCK.length]; if(Math.random()<.28) w+=['1','!','123','2027','0'][rnd(5)]; k+=1+rnd(3);
+          rock.push('<span>'+pad(w,20)+'</span> '+hex(8)+' ✗'); }
+        while(rock.length>9) rock.shift();
+        var fila=rock.slice(); if(fila.length) fila[fila.length-1]=fila[fila.length-1].replace('<span>','<span class="y">');
+        $('t-rock').innerHTML=fila.join('\n');
+        $('t-hash').textContent='$2b$12$'+hex(22)+'…';
+        var cpu=Math.min(99,70+rnd(28)), mem=18+rnd(10), io=10+rnd(20), net=Math.min(99,50+rnd(40)), gpu=3+rnd(8), tmp=Math.min(95,40+Math.round(p*45));
+        $('t-bars').innerHTML='CPU <b>'+barraTxt(cpu)+'</b> '+cpu+'%\nMEM <b>'+barraTxt(mem)+'</b> '+mem+'%\nI/O <b>'+barraTxt(io)+'</b> '+io+'%\nNET <b>'+barraTxt(net)+'</b> '+net+'%\nGPU <b>'+barraTxt(gpu)+'</b> '+gpu+'%\nTMP <b>'+barraTxt(tmp)+'</b> '+tmp+'º\nup '+Math.round((Date.now()-t0)/1000)+'s';
+        if(Date.now()-ultimo>260){ ultimo=Date.now(); var e=EVENTOS[rnd(EVENTOS.length)]; if(e===ultEv) e=EVENTOS[(EVENTOS.indexOf(e)+1)%EVENTOS.length]; ultEv=e; ev.push('<span class="'+e[0]+'">'+e[1]+'</span>'); while(ev.length>7) ev.shift(); $('t-ev').innerHTML=ev.join('\n'); }
+        pintaBin(); pintaRad();
+        var lleno=Math.round(p*24);
+        lp.textContent='['+new Array(lleno+1).join('#')+new Array(25-lleno).join('-')+'] '+Math.round(p*100)+'%';
+        lq.textContent='intentos: '+n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.')+'   '+(1100+rnd(300))+'k/s';
+        li.textContent='mutación: '+ROCK[(k+7)%ROCK.length]+'→'+ROCK[(k+7)%ROCK.length].replace(/a/g,'4').replace(/e/g,'3').replace(/o/g,'0');
+        $('tbody').scrollTop=$('tbody').scrollHeight;
+        if(p>=1 && !fin){
+          fin=true; clearInterval(iv);
+          $('t-rock').innerHTML=rock.slice(0,-1).join('\n')+'\n<span class="y" style="color:#62D394">'+pad(CLAVE_ADMIN,20)+' '+hex(8)+' ✓ ¡COINCIDE!</span>';
+          lq.className='ln ok'; li.textContent='';
+          var T=$('term'); T.classList.remove('tfl'); void T.offsetWidth; T.classList.add('tfl'); try{ if(navigator.vibrate) navigator.vibrate([80,40,160]); }catch(e){}
+          estado.crack=true; guardar(); tFase='fin';
+          tTimers.push(setTimeout(function(){ tResultado(false); },700));
         }
-      },140);
+      },90);
       tTimers.push(iv);
     });
   }
