@@ -367,6 +367,11 @@ body.adm::before{background:radial-gradient(120% 55% at 80% -10%,rgba(232,145,15
 .intro .btn{display:flex;align-items:center;justify-content:center;width:100%;margin-top:26px;text-decoration:none}
 .intro a.no{display:block;margin-top:16px;padding:10px;color:#a98a90;font-size:15px;font-weight:600;text-decoration:underline}
 .intro .nota{margin-top:2px;font-size:13px;color:#8a6f74}
+.intro ol.cons{list-style:none;margin:18px 0 0;padding:0;text-align:left;display:flex;flex-direction:column;gap:10px;counter-reset:c}
+.intro ol.cons li{counter-increment:c;position:relative;padding:12px 14px 12px 52px;border-radius:14px;background:#1A1214;border:1px solid var(--line);font-size:14.5px;line-height:1.4;color:#d9c4c7}
+.intro ol.cons li::before{content:counter(c);position:absolute;left:13px;top:12px;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--rojo2),var(--oscuro));color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+.intro ol.cons li b{display:block;color:#fff;font-size:15.5px;margin-bottom:2px}
+.intro .cierre{margin-top:16px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,rgba(227,19,49,.28),rgba(153,27,28,.2));border:1px solid rgba(232,145,153,.4);font-size:15.5px;font-weight:700;line-height:1.4}
 @media (prefers-reduced-motion:reduce){.intro .ip{animation:none}}
 .splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;
   background:radial-gradient(90% 55% at 50% 38%,rgba(209,14,38,.45),transparent 70%),#0F0A0B;transition:opacity .4s ease,visibility 0s linear .4s}
@@ -413,6 +418,19 @@ body.adm::before{background:radial-gradient(120% 55% at 80% -10%,rgba(232,145,15
     <p>Cuando lo consigas encontrarás una bandera con este formato: <code>SECURØ{...}</code>. Cópiala y repórtala.</p>
     <p>Solo necesitas ojos, curiosidad y el móvil.</p>
     <button class="btn" id="in-ir" type="button">Empezar la misión</button>
+  </div>
+  <div class="ip hide" id="intro-3">
+    <h1>Antes de empezar</h1>
+    <p>Cinco consejos que te van a ahorrar vueltas.</p>
+    <ol class="cons">
+      <li><b>Lee todo con atención</b>Muchas veces lo más importante está en un texto que parece no tener importancia.</li>
+      <li><b>Investiga cada rincón</b>No te quedes con lo primero que veas. Pulsa, navega, abre y prueba.</li>
+      <li><b>Busca las pistas pequeñas</b>Hay pistas por toda la web. Algunas se ven a la legua y otras se esconden en los detalles.</li>
+      <li><b>Piensa como un hacker</b>¿Qué pasa si cambias un dato? ¿Y si haces algo distinto de lo esperado?</li>
+      <li><b>No tengas miedo a fallar</b>Equivocarse forma parte del juego. Prueba, falla y vuelve a probar.</li>
+    </ol>
+    <div class="cierre">No gana el más rápido, sino el que más observa. Fíjate en los detalles y conecta las pistas.</div>
+    <button class="btn" id="in-go" type="button">Entendido, a por ello</button>
   </div>
 </section>
 
@@ -1384,7 +1402,8 @@ var AVM={
     if(visto||estado.sesion||rutaAdmin()) return;
     it.classList.remove('hide'); $('in-oso').innerHTML=AV_OSO;
     $('in-si').addEventListener('click',function(){ $('intro-1').classList.add('hide'); var d=$('intro-2'); d.classList.remove('hide'); it.scrollTop=0; });
-    $('in-ir').addEventListener('click',function(){ try{ sessionStorage.setItem('bm-intro','1'); }catch(e){} it.classList.add('hide'); });
+    $('in-ir').addEventListener('click',function(){ $('intro-2').classList.add('hide'); $('intro-3').classList.remove('hide'); it.scrollTop=0; });
+    $('in-go').addEventListener('click',function(){ try{ sessionStorage.setItem('bm-intro','1'); }catch(e){} it.classList.add('hide'); });
   })();
   refrescar();
   setTimeout(function(){ var sp=$('splash'); if(!sp) return; sp.classList.add('fuera'); setTimeout(function(){ sp.parentNode&&sp.parentNode.removeChild(sp); },600); },1100);
