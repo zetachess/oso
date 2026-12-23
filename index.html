@@ -351,6 +351,23 @@ body.adm::before{background:radial-gradient(120% 55% at 80% -10%,rgba(232,145,15
 @keyframes salta{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 .row .m small.g{display:inline-block;padding:4px 11px;border-radius:10px;border:1px solid rgba(255,160,170,.7);background:linear-gradient(135deg,#FF2A4A,#C4101F);color:#fff;
   box-shadow:0 0 14px rgba(227,19,49,.7);animation:latido 1.8s ease-in-out infinite}
+.intro{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px 22px calc(26px + env(safe-area-inset-bottom));overflow-y:auto;
+  background:radial-gradient(90% 50% at 50% 12%,rgba(209,14,38,.38),transparent 70%),#0F0A0B;text-align:center}
+.intro.hide{display:none}
+.intro .ip{width:100%;max-width:400px;animation:introIn .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes introIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.intro .ilogo{width:76px;height:76px;border-radius:20px;margin:0 auto 18px;display:block;box-shadow:0 10px 36px rgba(209,14,38,.4)}
+.intro .ioso{width:104px;height:104px;margin:0 auto 16px;border-radius:50%;border:3px solid var(--rosa);overflow:hidden;box-shadow:0 10px 36px rgba(209,14,38,.4)}
+.intro .ioso svg{width:100%;height:100%;display:block}
+.intro h1{margin:0;font-size:31px;line-height:1.1;letter-spacing:-.03em;font-weight:800}
+.intro p{margin:14px 0 0;font-size:16px;line-height:1.5;color:#d9c4c7}
+.intro p b{color:#fff}
+.intro .imis{margin-top:18px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,rgba(227,19,49,.28),rgba(153,27,28,.2));border:1px solid rgba(232,145,153,.4);font-size:18px;font-weight:800;line-height:1.3}
+.intro code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#241619;padding:2px 7px;border-radius:7px;color:var(--rosa);font-size:.92em}
+.intro .btn{display:flex;align-items:center;justify-content:center;width:100%;margin-top:26px;text-decoration:none}
+.intro a.no{display:block;margin-top:16px;padding:10px;color:#a98a90;font-size:15px;font-weight:600;text-decoration:underline}
+.intro .nota{margin-top:2px;font-size:13px;color:#8a6f74}
+@media (prefers-reduced-motion:reduce){.intro .ip{animation:none}}
 .splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;
   background:radial-gradient(90% 55% at 50% 38%,rgba(209,14,38,.45),transparent 70%),#0F0A0B;transition:opacity .4s ease,visibility 0s linear .4s}
 .splash.fuera{opacity:0;visibility:hidden;pointer-events:none}
@@ -376,6 +393,28 @@ body.adm::before{background:radial-gradient(120% 55% at 80% -10%,rgba(232,145,15
 </style>
 </head>
 <body>
+
+<section class="intro hide" id="intro" role="dialog" aria-modal="true" aria-labelledby="in-t1">
+  <div class="ip" id="intro-1">
+    <img class="ilogo" src="/logo.webp" alt="">
+    <h1 id="in-t1">¿Estás listo?</h1>
+    <p>Lo que vas a ver es un banco <b>inventado</b>, creado solo para este evento. Todo lo que hagas aquí ocurre en una <b>web de pruebas</b>: nada es real y no puedes romper nada.</p>
+    <p><b>¿Empezamos?</b></p>
+    <button class="btn" id="in-si" type="button">Sí, vamos</button>
+    <a class="no" id="in-no" href="https://www.linkedin.com/company/secur0-group-madrid/" target="_blank" rel="noopener">No, gracias</a>
+    <div class="nota">Si no, síguenos en LinkedIn y no te pierdas lo próximo.</div>
+  </div>
+  <div class="ip hide" id="intro-2">
+    <div class="ioso" id="in-oso"></div>
+    <h1>Bienvenido al Banco del Madroño</h1>
+    <p>Esto es un <b>CTF</b> (<i>Capture The Flag</i>): un juego de hacking donde buscas fallos y consigues una «bandera» como prueba de que lo lograste.</p>
+    <p>Verás la web de un banco muy particular: el del <b>oso</b> y el <b>madroño</b>, el símbolo de Madrid.</p>
+    <div class="imis">Tu misión: hacer millonario al Oso.</div>
+    <p>Cuando lo consigas encontrarás una bandera con este formato: <code>SECURØ{...}</code>. Cópiala y repórtala.</p>
+    <p>Solo necesitas ojos, curiosidad y el móvil.</p>
+    <button class="btn" id="in-ir" type="button">Empezar la misión</button>
+  </div>
+</section>
 
 <div class="splash" id="splash" aria-hidden="true">
   <div class="sp-in">
@@ -1280,6 +1319,14 @@ d6 23 7b 2e d9 1e 3f 72 1f cb 19 71
     $('pagos-txt').textContent=estado.pagos?'Activados':'Desactivados';
     aviso(estado.pagos?'PAGOS ONLINE ACTIVADOS':'PAGOS ONLINE DESACTIVADOS');
   });
+  (function(){
+    var it=$('intro'), visto=false;
+    try{ visto=sessionStorage.getItem('bm-intro')==='1'; }catch(e){}
+    if(visto||estado.sesion||rutaAdmin()) return;
+    it.classList.remove('hide'); $('in-oso').innerHTML=AV_OSO;
+    $('in-si').addEventListener('click',function(){ $('intro-1').classList.add('hide'); var d=$('intro-2'); d.classList.remove('hide'); it.scrollTop=0; });
+    $('in-ir').addEventListener('click',function(){ try{ sessionStorage.setItem('bm-intro','1'); }catch(e){} it.classList.add('hide'); });
+  })();
   refrescar();
   setTimeout(function(){ var sp=$('splash'); if(!sp) return; sp.classList.add('fuera'); setTimeout(function(){ sp.parentNode&&sp.parentNode.removeChild(sp); },600); },1100);
 })();
