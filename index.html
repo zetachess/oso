@@ -727,6 +727,7 @@ body.adm::before{background:radial-gradient(120% 55% at 80% -10%,rgba(232,145,15
     {n:'Cafetería de la oficina',s:'Pago con tarjeta',f:'Hace 2 días',i:-45.5,ic:'pan',r:'INT-00402',m:'Café para el servidor. Sí, otra vez.'},
     {n:'Licencias · Panel antiguo',s:'Pago con tarjeta',f:'Hace 6 días',i:-300,ic:'globo',r:'INT-00371',m:'Renovación del panel que nadie quiere tocar.'},
     {n:'Miel & Madroños S.L.',s:'Pago a proveedores',f:'Hace 9 días',i:-12000,ic:'carro',r:'INT-00388',m:'Pedido trimestral de miel. De la buena, por favor.'},
+    {n:'Osoperezoso · Devolución',s:'Devolución pendiente',f:'Hace 5 días',i:null,ic:'cartera',r:'DEV-90412',m:'Devolución por cobro duplicado de la cuota «Club del Madroño Premium» en la cuenta de osoperezoso (se le cobró dos veces). Pendiente de abonar al IBAN ES58 0027 1500 0612 3456 0027. Hay que devolverlo todo, sin quedarse ni una miel.'},
     {n:'Gerencia · Nota interna',s:'Aviso interno',f:'Hace 12 días',i:null,ic:'soporte',r:'INT-00417',m:'Recordatorio: cambiar la contraseña de admin. Esta semana, sin falta. (Lo mismo dijimos el año pasado.)'},
     {n:'Tesorería · Fondo de reserva',s:'Ingreso interno',f:'Hace 30 días',i:100000000,ic:'cartera',r:'INT-00001',m:'Fondo inicial del banco. No tocar.'}
   ];
@@ -1096,13 +1097,14 @@ body.adm::before{background:radial-gradient(120% 55% at 80% -10%,rgba(232,145,15
     var ac=$('sh-accion'); ac.classList.toggle('hide',!m.accion); ac.textContent=m.accion||''; $('sh-nom').textContent=m.n; $('sh-sub').textContent=m.s;
     var im=$('sh-imp'); im.textContent=(m.i===null)?'Aviso':eurf(m.i); im.style.color=(m.i>0)?'var(--ok)':'';
     var pm=$('sh-msg'); pm.textContent='';
-    var trozos=m.m.split('/admin');
-    trozos.forEach(function(t,ix){
-      pm.appendChild(document.createTextNode(t));
-      if(ix<trozos.length-1){ var bt=document.createElement('button'); bt.type='button'; bt.className='cp'; bt.textContent='/admin';
-        bt.addEventListener('click',function(){ copiar('/admin'); aviso('/ADMIN COPIADO'); }); pm.appendChild(bt); }
+    var IBAN_OSO='ES58 0027 1500 0612 3456 0027';
+    var trozos=m.m.split(/(\/admin|ES58 0027 1500 0612 3456 0027)/), hayCp=false;
+    trozos.forEach(function(t){
+      if(t==='/admin'||t===IBAN_OSO){ hayCp=true; var bt=document.createElement('button'); bt.type='button'; bt.className='cp'; bt.textContent=t;
+        bt.addEventListener('click',function(){ copiar(t); if(t===IBAN_OSO){ estado.ibanCopiado=t; guardar(); } aviso(t==='/admin'?'/ADMIN COPIADO':'IBAN COPIADO'); }); pm.appendChild(bt); }
+      else pm.appendChild(document.createTextNode(t));
     });
-    if(trozos.length>1){ var h=document.createElement('span'); h.className='cph'; h.textContent='Toca /admin para copiarlo.'; pm.appendChild(h); } $('sh-fecha').textContent=m.f; $('sh-ref').textContent=m.r;
+    if(hayCp){ var h=document.createElement('span'); h.className='cph'; h.textContent=m.m.indexOf('/admin')>-1?'Toca /admin para copiarlo.':'Toca el IBAN para copiarlo.'; pm.appendChild(h); } $('sh-fecha').textContent=m.f; $('sh-ref').textContent=m.r;
     $('sheet').classList.remove('hide'); $('sh-cerrar').focus();
   }
   function cerrarFicha(){ $('sheet').classList.add('hide'); if(ultimoFoco&&ultimoFoco.focus){ try{ultimoFoco.focus()}catch(e){} } }
