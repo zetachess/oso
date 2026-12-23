@@ -103,8 +103,11 @@ h2{font-size:26px;font-weight:800;letter-spacing:-.02em;margin-bottom:14px}
 .nav button{flex:1;background:none;border:0;color:#7d6a6e;display:flex;flex-direction:column;align-items:center;gap:4px;
   font-size:11.5px;font-weight:600;padding:6px 0;cursor:pointer}
 .nav button.on{color:var(--rojo2)}
-.nav .em{font-size:23px;line-height:1;opacity:.72;filter:saturate(.85)}
-.nav button.on .em{opacity:1;filter:none}
+.nav .em{display:block;width:26px;height:26px;line-height:0}
+.nav .ni{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease,stroke-width .2s}
+.nav button.on .ni{stroke-width:2.2;transform:translateY(-1px)}
+.nav button.on::before{content:"";position:absolute;top:0;left:50%;width:26px;height:3px;margin-left:-13px;border-radius:0 0 4px 4px;background:var(--rojo2);box-shadow:0 2px 10px rgba(227,19,49,.7)}
+.nav button:active .ni{transform:scale(.86)}
 .mini{position:relative;overflow:hidden;flex:none;height:38px;padding:0 15px;border-radius:12px;border:1px solid rgba(255,160,170,.55);
   background:linear-gradient(135deg,#FF2A4A,#C4101F);color:#fff;font-size:13px;font-weight:800;cursor:pointer;
   box-shadow:0 0 14px rgba(227,19,49,.65),0 0 34px rgba(227,19,49,.35),inset 0 1px 0 rgba(255,255,255,.35);
@@ -372,6 +375,22 @@ body.adm::before{background:radial-gradient(120% 55% at 80% -10%,rgba(232,145,15
 .intro ol.cons li::before{content:counter(c);position:absolute;left:13px;top:12px;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--rojo2),var(--oscuro));color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
 .intro ol.cons li b{display:block;color:#fff;font-size:15.5px;margin-bottom:2px}
 .intro .cierre{margin-top:16px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,rgba(227,19,49,.28),rgba(153,27,28,.2));border:1px solid rgba(232,145,153,.4);font-size:15.5px;font-weight:700;line-height:1.4}
+@keyframes vin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.vin{animation:vin .28s cubic-bezier(.2,.8,.2,1) both}
+.row.mov:active{background:rgba(227,19,49,.1)}
+.mini:active,.ayuda:active,.cp:active{transform:scale(.95)}
+.nav button,.row.mov,button.btn,.mini,.ayuda{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background .15s}
+/* ---- carga ---- */
+.carga{position:fixed;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;background:rgba(15,10,11,.86);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility 0s linear .2s}
+.carga.on{opacity:1;visibility:visible;transition:opacity .2s ease}
+.carga .cg-box{width:min(300px,82vw);padding:26px 22px 22px;border-radius:22px;background:#1A1214;border:1px solid var(--line);text-align:center;box-shadow:0 18px 60px rgba(0,0,0,.55)}
+.carga .rueda{width:46px;height:46px;margin:0 auto 16px;border-radius:50%;border:4px solid rgba(232,145,153,.2);border-top-color:var(--rojo2);animation:gira .8s linear infinite}
+.carga .cg-t{font-size:15.5px;font-weight:700;min-height:1.4em}
+.carga .cg-b{height:6px;margin-top:16px;border-radius:6px;background:#2A1A1E;overflow:hidden}
+.carga .cg-b i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--oscuro),var(--rojo2))}
+.carga .cg-s{margin-top:10px;font-size:12px;color:#8a6f74}
+@keyframes gira{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.vin{animation:none}.carga .rueda{animation-duration:2s}}
 @media (prefers-reduced-motion:reduce){.intro .ip{animation:none}}
 .splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;
   background:radial-gradient(90% 55% at 50% 38%,rgba(209,14,38,.45),transparent 70%),#0F0A0B;transition:opacity .4s ease,visibility 0s linear .4s}
@@ -433,6 +452,8 @@ body.adm::before{background:radial-gradient(120% 55% at 80% -10%,rgba(232,145,15
     <button class="btn" id="in-go" type="button">Entendido, a por ello</button>
   </div>
 </section>
+
+<div class="carga" id="carga" role="status" aria-live="polite"><div class="cg-box"><div class="rueda"></div><div class="cg-t" id="carga-t">Procesando…</div><div class="cg-b"><i id="carga-b"></i></div><div class="cg-s">No cierres esta ventana</div></div></div>
 
 <div class="splash" id="splash" aria-hidden="true">
   <div class="sp-in">
@@ -633,10 +654,10 @@ body.adm::before{background:radial-gradient(120% 55% at 80% -10%,rgba(232,145,15
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <nav class="nav">
-    <button class="on" data-v="inicio"><span class="em">🏠</span>Inicio</button>
-    <button data-v="Enviar"><span class="em">💸</span>Enviar</button>
-    <button data-v="Movimientos"><span class="em">📊</span>Movimientos</button>
-    <button data-v="Tarjeta"><span class="em">💳</span>Tarjeta</button>
+    <button class="on" data-v="inicio"><span class="em"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4v-5.5H9V20H5a1 1 0 0 1-1-1z"/></svg></span>Inicio</button>
+    <button data-v="Enviar"><span class="em"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4 10.5 13.5"/><path d="M20 4l-6 16-3.5-6.5L4 10z"/></svg></span>Enviar</button>
+    <button data-v="Movimientos"><span class="em"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-3-1.7-3 1.7-3-1.7-3 1.7V4.5a1 1 0 0 1 1-1z"/><path d="M9 8.5h6M9 12.5h6"/></svg></span>Movimientos</button>
+    <button data-v="Tarjeta"><span class="em"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg></span>Tarjeta</button>
   </nav>
 </main>
 
@@ -784,11 +805,21 @@ d6 23 7b 2e d9 1e 3f 72 1f cb 19 71
     e.innerHTML='<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><span></span>';
     e.lastChild.textContent=txt; e.classList.add('on');
   }
+  var cargaActiva=false;
+  function cargar(pasos,dur,fn){
+    if(cargaActiva) return; cargaActiva=true;
+    var c=$('carga'), t=$('carga-t'), b=$('carga-b'), i=0;
+    t.textContent=pasos[0]; b.style.transition='none'; b.style.width='0'; c.classList.add('on');
+    void b.offsetWidth; b.style.transition='width '+dur+'ms cubic-bezier(.3,.6,.4,1)'; b.style.width='100%';
+    var paso=Math.max(250,Math.floor(dur/pasos.length));
+    var iv=setInterval(function(){ i++; if(i<pasos.length) t.textContent=pasos[i]; },paso);
+    setTimeout(function(){ clearInterval(iv); c.classList.remove('on'); cargaActiva=false; try{ fn(); }catch(e){ throw e; } },dur);
+  }
   $('f').addEventListener('submit',function(e){
     e.preventDefault();
     var u=$('u').value.trim(), p=$('p').value;
     if(u==='osoperezoso' && p==='secur0'){
-      estado.sesion='oso'; guardar(); limpiarError(); refrescar();
+      limpiarError(); cargar(['Verificando credenciales…','Cargando tu cuenta…'],1100,function(){ estado.sesion='oso'; guardar(); refrescar(); });
     }else{
       mensajeError('err','Usuario o contraseña incorrectos.');
       $('u').classList.add('bad'); $('p').classList.add('bad');
@@ -802,7 +833,7 @@ d6 23 7b 2e d9 1e 3f 72 1f cb 19 71
     if(!u||!p){ mensajeError('aerr','Escribe usuario y contraseña.'); return; }
     if(u.toLowerCase()!=='admin'){ mensajeError('aerr','El usuario «'+u+'» no existe.'); $('au').classList.add('bad'); return; }
     if(p!==CLAVE_ADMIN){ mensajeError('aerr','Contraseña incorrecta para admin.'); $('ap').classList.add('bad'); return; }
-    estado.sesion='admin'; guardar(); limpiarErrorA(); $('ap').value=''; refrescar();
+    limpiarErrorA(); cargar(['Verificando credenciales…','Comprobando permisos del personal…','Accediendo al panel…'],1500,function(){ estado.sesion='admin'; guardar(); $('ap').value=''; refrescar(); });
   });
   $('volver').addEventListener('click',function(e){ e.preventDefault(); irBase(); });
   $('salir').addEventListener('click',function(){
@@ -817,8 +848,10 @@ d6 23 7b 2e d9 1e 3f 72 1f cb 19 71
     if(window.__taparNumero){ window.__taparNumero(); $('flip').classList.remove('vuelta'); }
     ['v-inicio','v-env','v-mov','v-tarjeta','v-tadm','v-otra'].forEach(function(id){$(id).classList.add('hide')});
     var dest=vistas[v]; if(v==='Tarjeta'&&estado.sesion==='admin') dest='v-tadm';
-    if(dest){ $(dest).classList.remove('hide'); }
+    var vis=dest?$(dest):$('v-otra');
+    if(dest){ vis.classList.remove('hide'); }
     else{ $('v-otra').classList.remove('hide'); $('otra-t').textContent=v; }
+    vis.classList.remove('vin'); void vis.offsetWidth; vis.classList.add('vin');
     if(v==='Movimientos'&&estado.guia===0){ estado.guia=1; guardar(); }
     if(v==='Movimientos'&&typeof ocultarNotif==='function') ocultarNotif();
     if(v==='Enviar'&&typeof prepararEnviar==='function') prepararEnviar();
@@ -1190,16 +1223,18 @@ var AVM={
     if(isNaN(imp)){ errE('Escribe un importe válido, por ejemplo 25,50.','e-imp'); return; }
     if(imp<=0){ errE('El importe tiene que ser mayor que 0.','e-imp'); return; }
     if(imp>estado.saldo[c]){ errE('No tienes saldo suficiente. Disponible: '+eurNum(estado.saldo[c])+' €.','e-imp'); return; }
+    cargar(['Procesando transferencia…','Verificando destinatario…','Confirmando operación…'],1500,function(){
     var con=$('e-con').value.trim(), ref=nuevaRef();
-    estado.saldo[c]=Math.round((estado.saldo[c]-imp)*100)/100;
-    estado.extra[c].unshift({n:'Transferencia a '+dest.n,s:'Transferencia enviada',f:'Ahora mismo',i:-imp,ic:'persona',r:ref,m:con||'Sin concepto.'});
-    if(dest.c){
-      estado.saldo[dest.c]=Math.round((estado.saldo[dest.c]+imp)*100)/100;
-      estado.extra[dest.c].unshift({n:'Transferencia de '+(c==='admin'?'Banco del Madroño · Reserva':'Oso Perezoso'),s:'Transferencia recibida',f:'Ahora mismo',i:imp,ic:'cartera',r:ref,m:con||'Sin concepto.'});
-    }
-    guardar(); aplicarCuenta(estado.sesion);
-    $('ok-imp').textContent=eurNum(imp)+' €'; $('ok-para').textContent='Enviado a '+dest.n;
-    $('env-form').classList.add('hide'); $('env-ok').classList.remove('hide'); window.scrollTo(0,0);
+      estado.saldo[c]=Math.round((estado.saldo[c]-imp)*100)/100;
+      estado.extra[c].unshift({n:'Transferencia a '+dest.n,s:'Transferencia enviada',f:'Ahora mismo',i:-imp,ic:'persona',r:ref,m:con||'Sin concepto.'});
+      if(dest.c){
+        estado.saldo[dest.c]=Math.round((estado.saldo[dest.c]+imp)*100)/100;
+        estado.extra[dest.c].unshift({n:'Transferencia de '+(c==='admin'?'Banco del Madroño · Reserva':'Oso Perezoso'),s:'Transferencia recibida',f:'Ahora mismo',i:imp,ic:'cartera',r:ref,m:con||'Sin concepto.'});
+      }
+      guardar(); aplicarCuenta(estado.sesion);
+      $('ok-imp').textContent=eurNum(imp)+' €'; $('ok-para').textContent='Enviado a '+dest.n;
+      $('env-form').classList.add('hide'); $('env-ok').classList.remove('hide'); window.scrollTo(0,0);
+    });
   });
   $('ok-mov').addEventListener('click',function(){ irA('Movimientos'); });
   $('ok-otro').addEventListener('click',prepararEnviar);
