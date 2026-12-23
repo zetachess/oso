@@ -254,6 +254,13 @@ body.adm::before{background:radial-gradient(120% 55% at 80% -10%,rgba(232,145,15
 .final .oro small{display:block;margin-top:6px;font-weight:600;font-size:13.5px;opacity:.9}
 .final .fin-min{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center}
 .final .otravez{margin-top:18px;background:none;border:0;color:#8a6f74;font-size:14px;font-weight:600;text-decoration:underline;padding:10px;cursor:pointer}
+.final .cta{margin-top:18px;padding:18px 16px 16px;border-radius:18px;background:linear-gradient(160deg,rgba(227,19,49,.22),rgba(153,27,28,.14));border:1px solid rgba(232,145,153,.35);text-align:center}
+.final .cta b{display:block;font-size:19px;font-weight:800;letter-spacing:-.01em}
+.final .cta p{margin:6px 0 0;font-size:14px;line-height:1.4;color:#e7c9cd}
+.final .cta .cta-m{margin-top:12px;font-size:13px;color:#d9aeb4}
+.final a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none;height:54px;border-radius:14px;font-weight:800;font-size:16px;color:#fff;background:linear-gradient(135deg,var(--rojo2),var(--oscuro));width:100%;margin-top:14px}
+.final a.btn.sec{background:#1f1417;border:1px solid var(--line);color:var(--rosa);margin-top:10px}
+.saldo .cant.verde{color:#62D394;text-shadow:0 0 22px rgba(98,211,148,.35)}.saldo .cant.verde span{color:#62D394;opacity:.7}
 .final .btn{width:100%;margin-top:14px}
 .final .btn.sec{background:#1f1417;border:1px solid var(--line);color:var(--rosa);margin-top:10px}
 .row .i.av{padding:0;overflow:hidden;border-radius:50%;background:none}
@@ -650,7 +657,13 @@ d6 23 7b 2e d9 1e 3f 72 1f cb 19 71
     <div id="fin-boom" class="fin-boom hide">
       <div class="stamp-pre">Acceso total conseguido</div>
       <h1 class="glitch big" id="fin-t" data-t="¡Web hackeada!">¡Web hackeada!</h1>
-      <div class="oro">Esto solo se hace donde tienes permiso.</div>
+      <div class="cta">
+        <b>¿Te ha gustado el reto?</b>
+        <p>Esto era solo el principio. Aprende ciberseguridad de verdad con SECURØ.</p>
+        <a class="btn cta-a" href="https://app.secur0.com/register" target="_blank" rel="noopener">Regístrate en SECURØ</a>
+        <a class="btn sec cta-a" href="https://www.linkedin.com/company/secur0-group-madrid/" target="_blank" rel="noopener">Síguenos en LinkedIn</a>
+        <p class="cta-m">Y menciónanos en un post con lo que has encontrado. ¡Te lo agradeceremos un montón!</p>
+      </div>
       <button class="btn" id="fin-volver" type="button">Volver al banco</button>
       <button class="otravez" id="fin-reiniciar" type="button">Jugar otra vez</button>
     </div>
@@ -684,6 +697,7 @@ d6 23 7b 2e d9 1e 3f 72 1f cb 19 71
     $('hola').textContent=adm?'Hola, admin':'Hola, Oso';
     $('saldo-l').textContent=adm?'Fondo de reserva':'Saldo disponible';
     $('saldo').innerHTML=eurNum(estado.saldo[adm?'admin':'oso'])+'<span>€</span>';
+    $('saldo').classList.toggle('verde',!adm && estado.saldo.oso>=1000000);
     $('saldo-box').classList.toggle('grande',adm);
     $('card-ini').classList.toggle('adm',adm);
     $('ci-v').textContent=adm?'RESERVA':'VISA';
